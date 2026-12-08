@@ -19,13 +19,13 @@ Capítulos:
 0:00 El emperador que cambió Occidente
 0:13 La Tetrarquía
 0:39 Hijo de Constancio y Helena
-1:15 Puente Milvio
-2:36 Edicto de Milán
-3:13 Único emperador y Concilio de Nicea
-3:54 El sólido de oro
-4:16 Constantinopla
-5:04 La otra cara: Crispo y Fausta
-5:34 El bautismo final
+1:14 Puente Milvio
+2:30 Edicto de Milán
+3:05 Único emperador y Concilio de Nicea
+3:43 El sólido de oro
+4:02 Constantinopla
+4:46 La otra cara: Crispo y Fausta
+5:16 El bautismo final
 
 Para tener en cuenta: la visión de la cruz la cuenta Eusebio de Cesarea (Lactancio habla de un sueño); el Credo que se reza hoy es la versión de 381; Constantinopla fue saqueada por los cruzados en 1204 antes de caer en 1453; y la muerte de Fausta la discuten algunos historiadores.
 
