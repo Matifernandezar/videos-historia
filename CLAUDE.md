@@ -34,7 +34,7 @@ Viene del canal bíblico; en `guia-produccion/visual.md` está qué sirve para h
 - **Piezas por tema**: `manila/piezas.tsx` (`GenteEspalda`, `Dato` = pastilla de dato en pantalla, `Contador`, `Reloj`, `MapaFilipinas` como patrón de mapa, `Lluvia`, `MarDeLuces`, `mezcla` tolerante, `hexDe`); `regreso/escenas.tsx` (`Nube`, reloj de arena, agua); `pedro/escenas.tsx` (`Muro`, `Brasero`, `Chispas`, `Obelisco`, `FondoViaApia`, `Basilica`, `Cierre`); `cizana/escenas.tsx` (campo, casa, calle).
 - **Personajes** (`jesus-12-30/personas.tsx`, componente `Persona`; `Fig` los ubica por los pies; `manoDe` da la posición de la mano): los hay bíblicos y de hoy; **no hay personajes de época**: crearlos sobre la base de `Persona` (ver `visual.md`). Props: `giro`, `mirada`, `cejas`, `boca`, `brazoIzq/brazoDer {hombro,codo,mano}`, `caminando+paso`, `sentado`, `espejo`, `ojos`, `bocaAuto`. Poses en `amen/poses.ts` y `misa/poses.ts`; `mezclarBrazo`, `gestoEnsenar`, `osc`.
 - **Tiempos con la voz** (`comun.tsx`): `useMomento("palabra", fracción)` = frame local en que se dice esa palabra (elegir palabras que aparezcan una sola vez en la escena); `Sfx`, `Rotulo`, `tramo`, `useResorte`. Cierre del canal: copiar `Cierre` de `pedro/escenas.tsx` (luz → libro → título → lema).
-- **Piezas de historia por crear una sola vez** (mapa con ruta animada, línea de tiempo, año grande, tarjeta de capítulo, documento/carta, estandarte, barco, ejército): especificadas en `visual.md`; guardarlas en `src/especiales/historia/` y reutilizarlas en todos los videos.
+- **Piezas de historia** (`src/especiales/historia/`, hechas en el video de Atila; reutilizar): `mapa.tsx` (`MapaEuropa` con mares, ríos, montes y ciudades por lon/lat con `proy`, `Zona`, `caminoLL`), `piezas.tsx` (`HiloDorado` = identidad del canal, `Placa`, `AnioGrande`, `Etiqueta`, `Humo`, `Fuego`, `Brasas`, `Polvareda`, `PastoAlto`, `Jinete`, `Muralla`, `Solido`, `Estandarte`, `Documento`, `Flecha`, `Acabado`, `barrido` = paneo rápido, paleta `HP`), `tiempo.ts` (`useM` con respaldo proporcional, `tomasSeguras`). Personajes de época agregados a `Persona`: atila, general, general2, jinete, prisco, leon, teodosio. Faltan: barco, línea de tiempo, tarjeta de capítulo.
 
 ## Criterio visual del usuario
 - **El gancho (primeros segundos) es clave** y no puede tener errores de animación. Si una escena no sale bien, **reemplazarla por una más simple** en vez de dejarla rara.
@@ -52,16 +52,17 @@ Viene del canal bíblico; en `guia-produccion/visual.md` está qué sirve para h
 - Nunca leer ni mostrar la clave de ElevenLabs. No publicar nada automáticamente.
 
 ## Videos hechos
-Ninguno todavía (carpeta `producciones/`). Cada carpeta tendrá su `entrega.json` (etiqueta del release).
-**Pendientes**: nombre y lema del canal, usuario/handle, insignia propia (`src/componentes/Insignia.tsx`), paleta definitiva (`src/marca/tema.ts`), personajes de época y piezas de mapa/línea de tiempo (`visual.md`), elegir si la voz heredada se queda.
+- `2026-12-08-atila` — Atila, el «Azote de Dios» (vertical, 3:37; tema anterior al 1000 por pedido explícito). Escenas en `src/especiales/atila/` (3 archivos + `Portada.tsx`).
+Cada carpeta tiene su `entrega.json` (etiqueta del release).
+**Pendientes**: usuario/handle, insignia propia (`src/componentes/Insignia.tsx`), pasar la paleta de `config/canal.json → paleta` a `src/marca/tema.ts`, más personajes de época, barco y línea de tiempo.
 
 ## Configuración del canal (fuente de verdad: `config/canal.json`)
-- **Nombre**: sin definir (`(por definir)`). Usuario/handle: sin definir (no inventar usuarios ni enlaces).
+- **Nombre**: **El pasado del pasado** (completo: "El pasado del pasado, el hilo de la historia"; lema "El hilo de la historia"). Paleta: #0D1B2A, #E8DCC4, #D4AF37, acentos #8F241E y #6E4F32 (`config/canal.json → paleta`, `HP` en `historia/piezas.tsx`). Usuario/handle: sin definir (no inventar usuarios ni enlaces).
 - **Tema**: historia general desde el año 1000 hasta hoy, mirada mundial, con foco en Argentina y Latinoamérica. Un tema anterior al 1000 solo como antecedente, salvo pedido explícito.
 - **Público**: hispanohablante general interesado en historia; sin postura partidaria ni religiosa.
 - **Idioma**: español natural para Argentina y Latinoamérica, voseo suave, sin modismos muy locales.
 - **Formato por defecto**: vertical 1080×1920, 30 fps, voz en off con subtítulos palabra por palabra (`formato: "short"` en `video.json`). Horizontal 1920×1080 con `formato: "largo"` si el prompt lo pide. **Ninguno de los dos tiene tope de duración.**
-- **Voz**: **"Anciano sabio rioplatense (Versículo Oculto)"** (`tn2nOWiFCLYGJQsW3uvR`), heredada del canal bíblico: barítono cálido, narrador pausado. Fija salvo que el usuario pida otra. Otras opciones en `voz.candidatas`.
+- **Voz**: **"Anciano sabio rioplatense (Versículo Oculto)"** (hoy `GCfwLYp7VmqZbCOKcTDE` en la cuenta de la clave del entorno; el ID cambia si cambia la cuenta: buscarlo con `node scripts/voces.mjs`), heredada del canal bíblico: barítono cálido, narrador pausado. Fija salvo que el usuario pida otra. Otras opciones en `voz.candidatas`.
 - **Modelo de voz**: `eleven_v4` (si la API lo rechaza con tiempos, usa `eleven_multilingual_v2`).
 - **Render**: H.264, CRF 18, preset veryfast, JPEG 95.
 - **Cierre**: la voz invita a **comentar y seguir** el canal (si el nombre está definido, decirlo; si no, "seguinos" a secas), sin inventar usuarios ni enlaces. El cierre visual dura 4–6 s; si la frase es más larga, usar `desfaseInicioSeg` en la escena de cierre.
