@@ -1,5 +1,5 @@
 """Música instrumental y efectos de sonido ORIGINALES, sintetizados desde cero (sin muestras de terceros).
-Uso:  python3 herramientas/audio/sintetizar.py <carpeta-recursos> [--duracion 110]
+Uso:  python3 herramientas/audio/sintetizar.py <carpeta-recursos> [--duracion 110] [--calma-desde s] [--estilo lira|imperial] [--solo-sfx]
 Escribe <carpeta>/musica.wav y <carpeta>/sfx/*.wav. Todo el audio es propio del canal (libre de derechos).
 """
 import sys, os, wave, math
@@ -295,6 +295,76 @@ def sfx_gallo():  # canto de gallo estilizado: tres notas que suben y una que ca
 NOTAS = {"D2": 73.42, "A2": 110.0, "F2": 87.31, "C3": 130.81, "D3": 146.83, "E3": 164.81, "F3": 174.61, "G3": 196.0, "A3": 220.0,
          "Bb2": 116.54, "Bb3": 233.08, "C4": 261.63, "D4": 293.66, "E4": 329.63, "F4": 349.23, "G4": 392.0, "A4": 440.0, "C5": 523.25, "D5": 587.33}
 
+
+def lp_fft(x, fc):  # paso bajo rápido (FFT) para señales largas
+    X = np.fft.rfft(x); fr = np.fft.rfftfreq(len(x), 1 / SR)
+    X *= 1 / (1 + (fr / fc) ** 4)
+    return np.fft.irfft(X, len(x))
+
+def sfx_galope():  # galope de caballería: tresillos graves sobre tierra, que se acercan y se alejan
+    dur = 3.2; n = int(SR * dur); x = np.zeros(n)
+    t0 = 0.0; k = 0
+    while t0 < dur - 0.2:
+        for j, d in enumerate((0.0, 0.09, 0.17)):
+            s = int((t0 + d + 0.01 * rng.standard_normal()) * SR); m = int(0.12 * SR); tt = np.arange(m) / SR
+            golpe = lp(ruido(0.12), 500) * np.exp(-tt / 0.025) + np.sin(2 * np.pi * (60 + 10 * j) * tt) * np.exp(-tt / 0.04) * 0.8
+            if s + m < n:
+                x[s:s + m] += golpe * (0.7 + 0.3 * (j == 0))
+        t0 += 0.42; k += 1
+    t = np.arange(n) / SR
+    return reverb(x * np.sin(np.pi * t / dur) ** 0.6, 0.2)
+
+def sfx_choque():  # choque metálico de escudos y espadas (sobrio, con eco)
+    dur = 1.6; n = int(SR * dur); t = np.arange(n) / SR; x = np.zeros(n)
+    for k, f in enumerate([1830.0, 2410.0, 3170.0, 4020.0, 5230.0]):
+        x += np.sin(2 * np.pi * f * t + k) * np.exp(-t / (0.18 + 0.05 * k)) * (0.5 / (k + 1))
+    x += hp(ruido(dur), 2500) * np.exp(-t / 0.03) * 0.6
+    x += lp(ruido(dur), 300) * np.exp(-t / 0.08) * 0.5
+    return reverb(x, 0.3)
+
+def sfx_moneda():  # tintineo puro de moneda de oro
+    dur = 2.0; n = int(SR * dur); t = np.arange(n) / SR; x = np.zeros(n)
+    for k, (f, a) in enumerate([(3520.0, 1.0), (5287.0, 0.6), (7040.0, 0.35), (2637.0, 0.4)]):
+        x += np.sin(2 * np.pi * f * t) * np.exp(-t / (0.5 - 0.08 * k)) * a
+    x += hp(ruido(dur), 4000) * np.exp(-t / 0.006) * 0.8
+    return reverb(x * 0.6, 0.25)
+
+def sfx_puerta():  # puerta pesada que se cierra en una sala de piedra
+    dur = 2.2; n = int(SR * dur); t = np.arange(n) / SR
+    roce = lp(ruido(dur), 900) * np.where(t < 0.55, np.sin(np.pi * t / 0.55), 0) * 0.35
+    golpe = (lp(ruido(dur), 250) * 0.8 + np.sin(2 * np.pi * 55 * t) * 0.9) * np.where(t >= 0.55, np.exp(-(t - 0.55) / 0.18), 0)
+    return reverb(roce + golpe, 0.45)
+
+def sfx_vapor():  # vapor denso: siseo filtrado que crece y se apaga
+    dur = 4.0; n = int(SR * dur); t = np.arange(n) / SR
+    x = hp(lp_fft(ruido(dur), 3500), 600) * np.sin(np.pi * t / dur) ** 1.5
+    return x * (0.8 + 0.2 * np.sin(2 * np.pi * 0.7 * t))
+
+def sfx_cadena():  # eslabones que se sueltan
+    dur = 1.4; n = int(SR * dur); x = np.zeros(n)
+    for k in range(6):
+        s = int((k * 0.11 + 0.02 * rng.standard_normal() + 0.05) * SR); m = int(0.25 * SR); tt = np.arange(m) / SR
+        tin = sum(np.sin(2 * np.pi * f * tt) for f in (2600 + 300 * k, 4100 + 200 * k)) * np.exp(-tt / 0.05)
+        if s + m < n: x[s:s + m] += tin * (1 - k * 0.12)
+    return reverb(x, 0.2)
+
+def sfx_eco():  # sala abovedada: murmullo grave lejano con mucho eco
+    dur = 5.0; n = int(SR * dur); t = np.arange(n) / SR
+    x = lp_fft(ruido(dur), 350) * 0.6 + np.sin(2 * np.pi * 98 * t) * 0.15
+    x = x * np.minimum(1, t / 1.2) * np.minimum(1, (dur - t) / 1.5)
+    for r, g in ((0.21, 0.5), (0.43, 0.35), (0.71, 0.25)):
+        d = int(r * SR); x[d:] += x[:-d] * g
+    return x
+
+def sfx_bautismo():  # gotas de agua que caen en una pila, claras
+    dur = 2.4; n = int(SR * dur); x = np.zeros(n)
+    for k in range(5):
+        s = int((0.1 + k * 0.38 + 0.05 * rng.standard_normal()) * SR); m = int(0.3 * SR); tt = np.arange(m) / SR
+        f0 = 900 + 260 * rng.standard_normal()
+        gota = np.sin(2 * np.pi * (f0 + 1400 * np.exp(-tt / 0.02)) * tt) * np.exp(-tt / 0.06)
+        if s + m < n: x[s:s + m] += gota
+    return reverb(x, 0.4)
+
 def pulsada(f, dur, brillo=0.5):  # cuerda pulsada tipo lira (Karplus-Strong)
     n = int(SR * dur); p = max(2, int(SR / f))
     buf = rng.uniform(-1, 1, p); buf = lp(buf, 1500 + 3000 * brillo); out = np.empty(n)
@@ -349,14 +419,56 @@ def musica(dur, calma=None):  # calma: segundo desde el que la música se vuelve
     d = int(0.011 * SR); der = np.concatenate([np.zeros(d), mezcla[:-d]])
     return np.stack([mezcla, der * 0.96], axis=1)
 
+def musica_imperial(dur, calma=None):  # cuerdas graves, coro etéreo contenido y percusión de marco sutil
+    n = int(SR * dur); t = np.arange(n) / SR; mezcla = np.zeros(n)
+    acordes = [["D2", "A2", "D3", "F3"], ["Bb2", "F3", "D3"], ["C3", "G3", "E3"], ["A2", "E3", "A3"],
+               ["D2", "A2", "F3"], ["G3", "D3", "Bb3"], ["F2", "C3", "A3"], ["A2", "E3", "C4"]]
+    paso = 8.0; t0 = 0.0; k = 0
+    while t0 < dur:
+        ac = acordes[k % len(acordes)]; L = paso + 2.0; m = int(SR * L); tt = np.arange(m) / SR
+        cuerdas = np.zeros(m)
+        for nombre in ac:
+            f = NOTAS[nombre]
+            for det in (-5, 0, 6):  # sierra suave desafinada = sección de cuerdas
+                ff = f * (1 + det / 1200)
+                fase = (ff * tt + rng.uniform(0, 1)) % 1.0
+                cuerdas += (2 * fase - 1) * 0.18
+        vib = 1 + 0.04 * np.sin(2 * np.pi * 5.1 * tt)
+        cuerdas *= np.minimum(1, tt / 2.2) * np.minimum(1, (L - tt) / 2.0) * vib
+        coro = np.zeros(m)
+        for nombre in ac[1:]:
+            f = NOTAS[nombre] * 2
+            coro += np.sin(2 * np.pi * f * tt) * 0.5 + np.sin(2 * np.pi * f * 2 * tt) * 0.12 + np.sin(2 * np.pi * f * 3 * tt) * 0.05
+        coro *= (0.5 + 0.5 * np.sin(np.pi * tt / L)) * np.minimum(1, tt / 3) * np.minimum(1, (L - tt) / 2.5)
+        i = int(t0 * SR); fin = min(n, i + m)
+        mezcla[i:fin] += cuerdas[: fin - i] * 0.55 + coro[: fin - i] * (0.12 if (calma is not None and t0 >= calma) else 0.07)
+        t0 += paso; k += 1
+    mezcla = lp_fft(mezcla, 1800)
+    # percusión de marco (tof/tympanon) muy sutil: un golpe grave cada 2 compases
+    perc = np.zeros(n); b = 0.0
+    while b < dur - 1:
+        for d, a in ((0.0, 1.0), (1.5, 0.5), (2.0, 0.7)):
+            s = int((b + d) * SR); m = int(0.4 * SR); tt = np.arange(m) / SR
+            golpe = np.sin(2 * np.pi * 62 * tt) * np.exp(-tt / 0.16) + lp(ruido(0.4), 600) * np.exp(-tt / 0.03) * 0.3
+            if s + m < n and not (calma is not None and b >= calma):
+                perc[s:s + m] += golpe * a
+        b += 4.0
+    mezcla += perc * 0.22
+    mezcla = reverb(mezcla, 0.3)
+    mezcla *= np.minimum(1, t / 3) * np.minimum(1, (dur - t) / 4)
+    d = int(0.013 * SR); der = np.concatenate([np.zeros(d), mezcla[:-d]])
+    return np.stack([mezcla, der * 0.95], axis=1)
+
 if __name__ == "__main__":
     carpeta = sys.argv[1]
     dur = float(sys.argv[sys.argv.index("--duracion") + 1]) if "--duracion" in sys.argv else 110.0
     os.makedirs(os.path.join(carpeta, "sfx"), exist_ok=True)
     efectos = {"paso": sfx_paso, "pagina": sfx_pagina, "sierra": sfx_sierra, "madera": sfx_madera, "cincel": sfx_cincel,
-               "marca": sfx_marca, "tabla": sfx_tabla, "piedra": sfx_piedra, "whoosh": sfx_whoosh, "brillo": sfx_brillo, "tela": sfx_tela, "coro": sfx_coro, "canon": sfx_canon, "mar": sfx_mar, "remo": sfx_remo, "cuenta": sfx_cuenta, "disparo": sfx_disparo, "monitor": sfx_monitor, "multitud": sfx_multitud, "viento": sfx_viento, "fuego": sfx_fuego, "apagar": sfx_apagar, "tension": sfx_tension, "tambor": sfx_tambor, "semillas": sfx_semillas, "grillos": sfx_grillos, "campanilla": sfx_campanilla, "banco": sfx_banco, "apagon": sfx_apagon, "expansion": sfx_expansion, "lluvia": sfx_lluvia, "aplauso": sfx_aplauso, "trueno": sfx_trueno, "trompeta": sfx_trompeta, "agua": sfx_agua, "llama": sfx_llama, "gallo": sfx_gallo}
+               "marca": sfx_marca, "tabla": sfx_tabla, "piedra": sfx_piedra, "whoosh": sfx_whoosh, "brillo": sfx_brillo, "tela": sfx_tela, "coro": sfx_coro, "canon": sfx_canon, "mar": sfx_mar, "remo": sfx_remo, "cuenta": sfx_cuenta, "disparo": sfx_disparo, "monitor": sfx_monitor, "multitud": sfx_multitud, "viento": sfx_viento, "fuego": sfx_fuego, "apagar": sfx_apagar, "tension": sfx_tension, "tambor": sfx_tambor, "semillas": sfx_semillas, "grillos": sfx_grillos, "campanilla": sfx_campanilla, "banco": sfx_banco, "apagon": sfx_apagon, "expansion": sfx_expansion, "lluvia": sfx_lluvia, "aplauso": sfx_aplauso, "trueno": sfx_trueno, "trompeta": sfx_trompeta, "agua": sfx_agua, "llama": sfx_llama, "gallo": sfx_gallo, "galope": sfx_galope, "choque": sfx_choque, "moneda": sfx_moneda, "puerta": sfx_puerta, "vapor": sfx_vapor, "cadena": sfx_cadena, "eco": sfx_eco, "bautismo": sfx_bautismo}
     for nombre, fn in efectos.items():
         guardar(os.path.join(carpeta, "sfx", nombre + ".wav"), fn())
     calma = float(sys.argv[sys.argv.index("--calma-desde") + 1]) if "--calma-desde" in sys.argv else None
-    guardar(os.path.join(carpeta, "musica.wav"), musica(dur, calma))
+    estilo = sys.argv[sys.argv.index("--estilo") + 1] if "--estilo" in sys.argv else "lira"
+    if "--solo-sfx" not in sys.argv:
+        guardar(os.path.join(carpeta, "musica.wav"), musica_imperial(dur, calma) if estilo == "imperial" else musica(dur, calma))
     print("ok:", ", ".join(efectos), "+ musica.wav", f"({dur:.0f} s)")

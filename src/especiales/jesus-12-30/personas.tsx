@@ -48,7 +48,20 @@ export type Quien =
   | "fiel4" // mujer joven, ropa actual (lectora)
   | "fiel5" // hombre mayor con anteojos, ropa actual
   | "fiel6" // joven, ropa actual
-  | "padre"; // padre del hijo pródigo: anciano, manto bordó
+  | "padre" // padre del hijo pródigo: anciano, manto bordó
+  // --- época tardorromana (canal de historia) ---
+  | "constantino" // emperador (306–324): túnica clara, manto púrpura, corona de laurel dorada, sin barba
+  | "constantino3" // emperador desde ~325: diadema de perlas (la adoptó hacia el 324-325)
+  | "constantinoJoven" // joven oficial: coraza y capa, sin corona
+  | "constantino2" // Constantino anciano, de blanco (bautismo)
+  | "licinio" // emperador de Oriente: manto carmesí
+  | "constancio" // Constancio Cloro: coraza, manto púrpura, barba corta
+  | "helena" // Helena: velo y túnica sencillos
+  | "crispo" // Crispo: joven general, coraza y capa
+  | "legionario" // soldado tardorromano: casco de cresta lisa, cota gris, capa roja
+  | "obispo" // obispos del siglo IV (sin mitra: es posterior)
+  | "obispo2"
+  | "obispo3";
 
 // hombro: 0 = cuelga; positivo = se abre hacia AFUERA y arriba (90 = horizontal, 180 = arriba).
 // codo: positivo = el antebrazo sigue girando en el mismo sentido (hacia arriba/afuera);
@@ -105,6 +118,9 @@ type Paleta = {
   solideo?: string;
   yelmo?: string; // casco cónico (asirios)
   diadema?: string; // aro real dorado sobre el tocado (reyes)
+  diademaPerlas?: string; // diadema imperial tardorromana (banda con perlas) sobre el pelo
+  laurel?: string; // corona de laurel (hojas doradas) sobre el pelo
+  sinCresta?: boolean; // casco tardorromano de cresta lisa (sin penacho)
 };
 
 const PALETAS: Record<Quien, Paleta> = {
@@ -135,6 +151,18 @@ const PALETAS: Record<Quien, Paleta> = {
   enemigo: { piel: "#6E5A50", pielSombra: "#55443C", pelo: "#1E140E", tunica: "#2A2433", tunicaSombra: "#1E1A28", manto: "#1E1A28", mantoSombra: "#141018", faja: "#141018", turbante: "#241E2E", barba: "corta" },
   prodigo: { piel: "#B98260", pielSombra: "#986343", pelo: "#2E1F16", tunica: "#9A8C74", tunicaSombra: "#7A6E5A", faja: "#5A4A3A", barba: "corta" },
   prodigo2: { piel: "#B98260", pielSombra: "#986343", pelo: "#2E1F16", tunica: "#EFE6D2", tunicaSombra: "#D2C5A8", manto: "#2F4F8A", mantoSombra: "#243D6C", faja: "#C9A24A", barba: "corta" },
+  constantino: { piel: "#C99A74", pielSombra: "#A87A55", pelo: "#3A2A1E", tunica: "#EFE3C6", tunicaSombra: "#D2C29C", manto: "#5C1A4A", mantoSombra: "#45123A", faja: "#D4AF37", barba: "ninguna", laurel: "#D4AF37" },
+  constantino3: { piel: "#C99A74", pielSombra: "#A87A55", pelo: "#4A3A2E", tunica: "#EFE3C6", tunicaSombra: "#D2C29C", manto: "#5C1A4A", mantoSombra: "#45123A", faja: "#D4AF37", barba: "ninguna", diademaPerlas: "#D4AF37", canas: 0.2 },
+  constantinoJoven: { piel: "#C99A74", pielSombra: "#A87A55", pelo: "#3A2A1E", tunica: "#D9CBAE", tunicaSombra: "#B9A988", coraza: "#B98A3E", capa: "#8B1E24", faja: "#5A3A22", barba: "ninguna" },
+  constantino2: { piel: "#CFA383", pielSombra: "#AE8262", pelo: "#C4BCB0", tunica: "#F7F4EE", tunicaSombra: "#DCD6CA", faja: "#EDE7DA", barba: "ninguna", canas: 1 },
+  licinio: { piel: "#BE8762", pielSombra: "#9C6845", pelo: "#2E1F16", tunica: "#E4D6B8", tunicaSombra: "#C6B48F", manto: "#8B1E24", mantoSombra: "#6A161B", faja: "#C9A24A", barba: "corta" },
+  constancio: { piel: "#C08A63", pielSombra: "#9E6B48", pelo: "#5A4A3C", tunica: "#E9DFC8", tunicaSombra: "#CBBE9F", coraza: "#C9973F", capa: "#5C1A4A", faja: "#5A3A22", barba: "corta", canas: 0.35 },
+  helena: { piel: "#C99470", pielSombra: "#A97553", pelo: "#3A2A1E", tunica: "#D8C7A6", tunicaSombra: "#B9A47E", velo: "#6E5A7E", faja: "#8A6B47", barba: "ninguna" },
+  crispo: { piel: "#C99470", pielSombra: "#A97553", pelo: "#2E1C14", tunica: "#8B1E24", tunicaSombra: "#6A161B", coraza: "#B98A3E", capa: "#5C1A4A", faja: "#5A3A22", barba: "ninguna" },
+  legionario: { piel: "#B98260", pielSombra: "#986343", pelo: "#2A1B12", tunica: "#D9CBAE", tunicaSombra: "#B9A988", coraza: "#8A8F96", casco: "#A8A49A", capa: "#8B1E24", faja: "#5A3A22", barba: "corta", sinCresta: true },
+  obispo: { piel: "#C08A63", pielSombra: "#9E6B48", pelo: "#BDB4A6", tunica: "#EFE6D2", tunicaSombra: "#D2C5A8", manto: "#8A6B47", mantoSombra: "#6E5536", faja: "#5A4A3A", barba: "larga", canas: 0.85 },
+  obispo2: { piel: "#B07B57", pielSombra: "#8F5E3E", pelo: "#4A3A2E", tunica: "#E4D6B8", tunicaSombra: "#C6B48F", manto: "#4A3A5A", mantoSombra: "#3A2E48", faja: "#C9A24A", barba: "larga", canas: 0.3 },
+  obispo3: { piel: "#9C6847", pielSombra: "#7D4F33", pelo: "#6A5E52", tunica: "#E9E1CF", tunicaSombra: "#CFC4AC", manto: "#2F4A72", mantoSombra: "#243A5B", faja: "#8C6A3A", barba: "larga", canas: 0.6 },
   padre: { piel: "#C08A63", pielSombra: "#9E6B48", pelo: "#C9C2B6", tunica: "#E9DFC8", tunicaSombra: "#CBBE9F", manto: "#7A2E3A", mantoSombra: "#5E222C", faja: "#C9A24A", turbante: "#EFE6D2", barba: "larga", canas: 0.9 },
   ezequias: { piel: "#C08A63", pielSombra: "#9E6B48", pelo: "#3A2A1E", tunica: "#E9DFC8", tunicaSombra: "#CBBE9F", manto: "#2F4F8A", mantoSombra: "#243D6C", faja: "#C9A24A", turbante: "#EFE6D2", diadema: "#E3B04B", barba: "corta" },
   isaias: { piel: "#B98260", pielSombra: "#986343", pelo: "#8C8478", tunica: "#D9CBAE", tunicaSombra: "#B9A988", manto: "#7A5A3A", mantoSombra: "#5E4429", faja: "#3F4F6A", turbante: "#E6DCC6", barba: "larga", canas: 0.75 },
@@ -527,15 +555,16 @@ export const Persona: React.FC<PropsPersona> = (p) => {
             ) : null}
             {c.casco ? (
               <g>
-                {/* cresta transversal (de lado a lado) */}
-                <path d="M -150 40 Q 0 -110 150 40 L 120 50 Q 0 -60 -120 50 Z" fill="#B0281E" stroke="#6E1610" strokeWidth={3} />
-                {Array.from({ length: 9 }, (_, i) => (
+                {/* cresta transversal (de lado a lado); el casco tardorromano lleva solo una cresta lisa */}
+                {c.sinCresta ? null : <path d="M -150 40 Q 0 -110 150 40 L 120 50 Q 0 -60 -120 50 Z" fill="#B0281E" stroke="#6E1610" strokeWidth={3} />}
+                {c.sinCresta ? null : Array.from({ length: 9 }, (_, i) => (
                   <line key={i} x1={-120 + i * 30} y1={44 - Math.sin((i / 8) * Math.PI) * 70} x2={-136 + i * 34} y2={38 - Math.sin((i / 8) * Math.PI) * 100} stroke="#7A1A14" strokeWidth={4} />
                 ))}
                 <path d="M -112 128 Q -116 30 0 24 Q 116 30 112 128 L 96 120 Q 0 96 -96 120 Z" fill={c.casco} stroke={oscurecer(c.casco, 0.35)} strokeWidth={3} />
                 <path d="M -84 100 Q -80 50 -30 38" stroke="#FFE7A3" strokeWidth={8} fill="none" opacity={0.45} strokeLinecap="round" />
                 <rect x={-112} y={112} width={224} height={18} rx={8} fill="#A87A2E" />
                 <path d="M -110 128 L -96 214 L -74 210 L -82 128 Z M 110 128 L 96 214 L 74 210 L 82 128 Z" fill={c.casco} stroke={oscurecer(c.casco, 0.35)} strokeWidth={2.5} />
+                {c.sinCresta ? <path d="M 0 26 Q 4 70 0 112" stroke={oscurecer(c.casco, 0.4)} strokeWidth={10} fill="none" strokeLinecap="round" /> : null}
               </g>
             ) : null}
             {c.turbante ? (
@@ -568,6 +597,28 @@ export const Persona: React.FC<PropsPersona> = (p) => {
               <g>
                 <path d="M -102 140 Q -110 40 -20 34 Q 104 30 102 140 Q 90 90 50 80 Q 0 92 -50 80 Q -90 96 -102 140 Z" fill={c.pelo} stroke={bordePelo} strokeWidth={3} strokeLinejoin="round" />
                 <path d="M -74 64 Q -36 44 14 46" stroke={aclarar(c.pelo, 0.22)} strokeWidth={7} fill="none" strokeLinecap="round" opacity={0.65} />
+              </g>
+            ) : null}
+            {c.laurel ? (
+              <g>
+                {Array.from({ length: 14 }, (_, i) => {
+                  const t = i / 13;
+                  const x = -104 + 208 * t;
+                  const y = 112 - Math.sin(t * Math.PI) * 30;
+                  const rot = (t < 0.5 ? -1 : 1) * (40 - Math.abs(t - 0.5) * 30);
+                  return <ellipse key={i} cx={x} cy={y - 8} rx={9} ry={20} fill={c.laurel} stroke={mezclar(c.laurel ?? "#D4AF37", "#000000", 0.35)} strokeWidth={2} transform={`rotate(${rot} ${x} ${y - 8})`} />;
+                })}
+              </g>
+            ) : null}
+            {c.diademaPerlas ? (
+              <g>
+                <path d="M -104 112 Q 0 84 104 112" stroke={c.diademaPerlas} strokeWidth={16} fill="none" strokeLinecap="round" />
+                {Array.from({ length: 11 }, (_, i) => {
+                  const t = i / 10;
+                  const x = -96 + 192 * t;
+                  return <circle key={i} cx={x} cy={110 - Math.sin(t * Math.PI) * 26} r={6.5} fill="#FBF6EA" stroke="#B89A5A" strokeWidth={1.5} />;
+                })}
+                <rect x={-14} y={80} width={28} height={22} rx={5} fill="#7A1A3A" stroke={c.diademaPerlas} strokeWidth={3} />
               </g>
             ) : null}
             {p.corta && c.turbante === undefined && p.quien === "obrero2" ? <rect x={-104} y={92} width={208} height={18} rx={9} fill="#8A3A2A" /> : null}

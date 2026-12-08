@@ -1,0 +1,274 @@
+{
+  "id": "2026-12-08-constantino",
+  "formato": "short",
+  "titulo": "Constantino: el emperador que legalizó el cristianismo (y ejecutó a su propia familia)",
+  "mostrarSubtitulos": true,
+  "mostrarGuias": false,
+  "personaje": {
+    "oculto": true
+  },
+  "destacarSubtitulos": [
+    "Constantino",
+    "Tetrarquía",
+    "Britania",
+    "Puente Milvio",
+    "In hoc signo vinces",
+    "Crismón",
+    "Edicto de Milán",
+    "Concilio de Nicea",
+    "Nicea",
+    "Sólido",
+    "Constantinopla",
+    "Crispo",
+    "Fausta",
+    "bautizó"
+  ],
+  "reemplazosSubtitulos": [
+    {
+      "de": "siglo cuarto después de Cristo",
+      "a": "siglo IV d. C."
+    },
+    {
+      "de": "trescientos treinta y siete después de Cristo",
+      "a": "337 d. C."
+    },
+    {
+      "de": "trescientos cinco después de Cristo",
+      "a": "305 d. C."
+    },
+    {
+      "de": "trescientos seis después de Cristo",
+      "a": "306 d. C."
+    },
+    {
+      "de": "trescientos doce después de Cristo",
+      "a": "312 d. C."
+    },
+    {
+      "de": "trescientos trece después de Cristo",
+      "a": "313 d. C."
+    },
+    {
+      "de": "trescientos ochenta después de Cristo",
+      "a": "380 d. C."
+    },
+    {
+      "de": "trescientos veinticuatro después de Cristo",
+      "a": "324 d. C."
+    },
+    {
+      "de": "trescientos veinticinco después de Cristo",
+      "a": "325 d. C."
+    },
+    {
+      "de": "trescientos veintiséis después de Cristo",
+      "a": "326 d. C."
+    },
+    {
+      "de": "trescientos treinta después de Cristo",
+      "a": "330 d. C."
+    },
+    {
+      "de": "mil cuatrocientos cincuenta y tres",
+      "a": "1453"
+    },
+    {
+      "de": "cuatro coma cinco gramos",
+      "a": "4,5 gramos"
+    },
+    {
+      "de": "setecientos años",
+      "a": "700 años"
+    },
+    {
+      "de": "trescientos obispos",
+      "a": "300 obispos"
+    },
+    {
+      "de": "veinte años",
+      "a": "20 años"
+    },
+    {
+      "de": "En toutoi nika",
+      "a": "«En toútōi níka»"
+    },
+    {
+      "de": "In hoc signo vinces",
+      "a": "«In hoc signo vinces»"
+    },
+    {
+      "de": "Con este signo vencerás",
+      "a": "«Con este signo vencerás»"
+    }
+  ],
+  "musica": {
+    "archivo": "musica.mp3",
+    "volumen": 0.12
+  },
+  "pausas": [],
+  "escenas": [
+    {
+      "id": "gancho",
+      "tipo": "animada",
+      "componente": "constantino/gancho",
+      "narracion": "En el siglo cuarto después de Cristo, un emperador romano cambió el destino de Occidente al legalizar el cristianismo, fundar una nueva capital milenaria y ordenar la ejecución de su propia familia."
+    },
+    {
+      "id": "tetrarquia",
+      "tipo": "animada",
+      "componente": "constantino/tetrarquia",
+      "narracion": "Antes de Constantino, el emperador Diocleciano había dividido el imperio en cuatro partes gobernadas por dos emperadores principales, Augustos, y dos sucesores, Césares, para evitar guerras civiles."
+    },
+    {
+      "id": "colapso",
+      "tipo": "animada",
+      "componente": "constantino/colapso",
+      "narracion": "El sistema funcionó mientras Diocleciano estuvo al mando, pero tras su abdicación en el trescientos cinco después de Cristo, los cuatro gobernantes comenzaron a pelear entre sí por el control absoluto."
+    },
+    {
+      "id": "origen",
+      "tipo": "animada",
+      "componente": "constantino/origen",
+      "narracion": "Constantino era hijo de Constancio Cloro, uno de los gobernantes occidentales, y de Helena, una mujer de origen humilde que luego sería Santa Helena."
+    },
+    {
+      "id": "escape",
+      "tipo": "animada",
+      "componente": "constantino/escape",
+      "narracion": "Tras pasar años prácticamente como rehén político en la corte oriental para garantizar la lealtad de su padre, Constantino logró escapar y unirse a él en Britania, actual Inglaterra."
+    },
+    {
+      "id": "york",
+      "tipo": "animada",
+      "componente": "constantino/york",
+      "narracion": "Cuando su padre murió en York en el trescientos seis después de Cristo, las legiones proclamaron emperador a Constantino, desatando una guerra civil de casi veinte años contra sus rivales."
+    },
+    {
+      "id": "alpes",
+      "tipo": "animada",
+      "componente": "constantino/alpes",
+      "narracion": "En octubre del trescientos doce después de Cristo, Constantino cruzó los Alpes e invadió Italia para enfrentar a Majencio, quien controlaba Roma con un ejército mucho más numeroso y veterano."
+    },
+    {
+      "id": "tiber",
+      "tipo": "animada",
+      "componente": "constantino/tiber",
+      "narracion": "En lugar de resistir detrás de las murallas de Roma, Majencio cometió el error táctico de salir a presentar batalla junto al río Tíber, cerca del Puente Milvio."
+    },
+    {
+      "id": "vision",
+      "tipo": "animada",
+      "componente": "constantino/vision",
+      "narracion": "Según los historiadores antiguos Lactancio y Eusebio de Cesarea, la tarde o noche previa al combate, Constantino vio en el cielo una cruz luminosa por encima del sol con la inscripción en griego En toutoi nika, en latín In hoc signo vinces, Con este signo vencerás."
+    },
+    {
+      "id": "escudos",
+      "tipo": "animada",
+      "componente": "constantino/escudos",
+      "narracion": "Esa misma noche, en un sueño, se le indicó que grabara ese símbolo celestial como protección para su ejército. Constantino ordenó a sus soldados pintar el Crismón, el monograma de Cristo formado por las letras griegas Ji y Ro, en sus escudos."
+    },
+    {
+      "id": "carga",
+      "tipo": "animada",
+      "componente": "constantino/carga",
+      "narracion": "A pesar de la inferioridad numérica, la caballería de Constantino destrozó las líneas de Majencio."
+    },
+    {
+      "id": "puente",
+      "tipo": "animada",
+      "componente": "constantino/puente",
+      "narracion": "Al intentar huir, el puente de barcas construido por Majencio colapsó, y el rival de Constantino murió ahogado bajo el peso de su propia armadura."
+    },
+    {
+      "id": "milan",
+      "tipo": "animada",
+      "componente": "constantino/milan",
+      "narracion": "Tras reunirse en Milán con Licinio, el gobernante de Oriente en ese momento, Constantino promulgó el Edicto de Milán en el trescientos trece después de Cristo, un edicto histórico que puso fin a siglos de persecuciones sangrientas contra los cristianos."
+    },
+    {
+      "id": "libertad",
+      "tipo": "animada",
+      "componente": "constantino/libertad",
+      "narracion": "Estableció la libertad religiosa total en el imperio y ordenó devolver las iglesias y bienes confiscados."
+    },
+    {
+      "id": "teodosio",
+      "tipo": "animada",
+      "componente": "constantino/teodosio",
+      "narracion": "Constantino despenalizó y protegió al cristianismo, pero no lo declaró religión oficial del Estado; ese paso final lo dio el emperador Teodosio Primero en el trescientos ochenta después de Cristo."
+    },
+    {
+      "id": "licinio",
+      "tipo": "animada",
+      "componente": "constantino/licinio",
+      "narracion": "Tras derrotar finalmente a Licinio en el trescientos veinticuatro después de Cristo, Constantino quedó como único emperador de todo el mundo romano."
+    },
+    {
+      "id": "nicea",
+      "tipo": "animada",
+      "componente": "constantino/nicea",
+      "narracion": "Al notar que la Iglesia cristiana estaba dividida por intensas disputas teológicas, principalmente el arrianismo, que cuestionaba la divinidad plena de Jesús, convocó en Nicea en el trescientos veinticinco después de Cristo el primer concilio ecuménico de la historia."
+    },
+    {
+      "id": "credo",
+      "tipo": "animada",
+      "componente": "constantino/credo",
+      "narracion": "Reunió a más de trescientos obispos, presidió las sesiones y logró redactar el Credo de Nicea, que aún hoy se reza en las iglesias, además de fijar la fecha de celebración de la Pascua."
+    },
+    {
+      "id": "solido",
+      "tipo": "animada",
+      "componente": "constantino/solido",
+      "narracion": "Más allá de la religión, Constantino salvó la economía romana tras décadas de hiperinflación al crear el Sólido, una moneda de oro puro de cuatro coma cinco gramos que mantuvo su peso y pureza sin devaluarse durante más de setecientos años, convirtiéndose en el dólar de la Edad Media."
+    },
+    {
+      "id": "roma-lejos",
+      "tipo": "animada",
+      "componente": "constantino/roma-lejos",
+      "narracion": "Constantino comprendió que la vieja ciudad de Roma había perdido su peso estratégico y económico frente a las ricas provincias de Oriente y estaba demasiado lejos de las fronteras críticas del Danubio y Persia."
+    },
+    {
+      "id": "bizancio",
+      "tipo": "animada",
+      "componente": "constantino/bizancio",
+      "narracion": "Eligió la antigua colonia griega de Bizancio, situada en un punto geográfico inexpugnable entre Europa y Asia, rodeada de agua por tres lados, el estrecho del Bósforo y el Cuerno de Oro."
+    },
+    {
+      "id": "fundacion",
+      "tipo": "animada",
+      "componente": "constantino/fundacion",
+      "narracion": "Tras seis años de obras monumentales, saqueando obras de arte de todo el imperio para decorarla, la inauguró en mayo del trescientos treinta después de Cristo como Constantinopla. Esta ciudad resistiría asedios durante más de un milenio, hasta su caída en mil cuatrocientos cincuenta y tres."
+    },
+    {
+      "id": "crueldad",
+      "tipo": "animada",
+      "componente": "constantino/crueldad",
+      "narracion": "A pesar de promover valores cristianos, Constantino gobernó con la crueldad típica de los emperadores romanos."
+    },
+    {
+      "id": "crispo",
+      "tipo": "animada",
+      "componente": "constantino/crispo",
+      "narracion": "En el trescientos veintiséis después de Cristo, envuelto en una oscura trama palaciega nunca aclarada del todo, posibles acusaciones de traición o romance prohibido, ordenó ejecutar a su propio hijo mayor y heredero militar, Crispo,"
+    },
+    {
+      "id": "fausta",
+      "tipo": "animada",
+      "componente": "constantino/fausta",
+      "narracion": "y meses después mandó asfixiar en un baño de vapor hirviendo a su segunda esposa, la emperatriz Fausta."
+    },
+    {
+      "id": "bautismo",
+      "tipo": "animada",
+      "componente": "constantino/bautismo",
+      "narracion": "Aunque favoreció al cristianismo durante toda su vida, Constantino recién se bautizó en mayo del trescientos treinta y siete después de Cristo, pocos días antes de morir."
+    },
+    {
+      "id": "final",
+      "tipo": "animada",
+      "componente": "constantino/final",
+      "narracion": "En aquella época era común entre los gobernantes retrasar el bautismo hasta el final de la vida por temor a cometer pecados mortales, como ordenar ejecuciones o ir a la guerra, después de haber recibido el sacramento, ya que se creía que limpiaba los pecados una sola vez.",
+      "lema": "El hilo de la historia"
+    }
+  ]
+}
