@@ -545,7 +545,7 @@ const Muerte: React.FC<PE> = ({ escena }) => {
                 return (
                   <g key={c} clipPath={`url(#${c})`}>
                     <g transform={`translate(${dx} ${dy}) rotate(${(az(i + 4) - 0.5) * 8 * rompe} 1100 500)`}>
-                      <Zona pts={ZONA_HUNA} color={HP.bronce} op={1 - rompe * 0.75} borde={HP.dorado} />
+                      <Zona pts={ZONA_HUNA} color={HP.bronce} op={1 - rompe * 0.35} borde={HP.dorado} />
                     </g>
                   </g>
                 );
@@ -605,13 +605,13 @@ const caminoP = (pts: P[]) => {
 export const EmblemaHilo: React.FC<{ p: number; cx: number; cy: number; r?: number }> = ({ p, cx, cy, r = 150 }) => {
   const anillo = React.useMemo(() => ovalo(cx, cy, r, r, 1.0, -90, 48), [cx, cy, r]);
   const lazo: P[] = React.useMemo(
-    () => [[cx - r * 0.62, cy - r * 0.55], [cx + r * 0.62, cy + r * 0.55], [cx + r * 0.62, cy - r * 0.55], [cx - r * 0.62, cy + r * 0.55], [cx - r * 0.62, cy - r * 0.55]],
+    () => [[cx - r * 0.45, cy - r * 0.6], [cx + r * 0.45, cy - r * 0.6], [cx, cy], [cx + r * 0.45, cy + r * 0.6], [cx - r * 0.45, cy + r * 0.6], [cx, cy], [cx - r * 0.45, cy - r * 0.6]],
     [cx, cy, r],
   );
   return (
     <>
       <HiloDorado puntos={anillo} progreso={ent(p, 0, 0.6)} grosor={9} />
-      <HiloDorado puntos={lazo} progreso={ent(p, 0.4, 1)} grosor={7} pasos={4} />
+      <HiloDorado puntos={lazo} progreso={ent(p, 0.4, 1)} grosor={7} pasos={1} />
     </>
   );
 };

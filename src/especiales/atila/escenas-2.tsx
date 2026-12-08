@@ -580,7 +580,7 @@ const Honoria: React.FC<PE> = ({ escena }) => {
               </svg>
             ) : null}
             {sello > 0 ? (
-              <div style={{ position: "absolute", left: rx, top: ry - 120, translate: "-50% -50%", scale: String(sello), rotate: "-12deg", padding: "10px 26px", border: `8px solid ${HP.bronce}`, color: HP.bronce, fontFamily: FUENTE_TITULO, fontWeight: 900, fontSize: 64, letterSpacing: 6, background: "rgba(232,220,196,0.85)" }}>NEGATIVA</div>
+              <div style={{ position: "absolute", left: rx - 40, top: ry - 260, translate: "-50% -50%", scale: String(sello), rotate: "-12deg", padding: "10px 26px", border: `8px solid ${HP.bronce}`, color: HP.bronce, fontFamily: FUENTE_TITULO, fontWeight: 900, fontSize: 64, letterSpacing: 6, background: "rgba(232,220,196,0.85)" }}>NEGATIVA</div>
             ) : null}
           </Camara>
           <Etiqueta texto="PROPUESTA DE MATRIMONIO" x={540} y={400} aparece={tProp - 2} hasta={tMitad - 6} tam={38} />

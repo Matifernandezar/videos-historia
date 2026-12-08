@@ -46,7 +46,9 @@ export const verificarProduccion = (rutas, video, canal, opciones = {}) => {
     else if (ids.has(e.id)) E(`${donde}: id repetido.`);
     ids.add(e.id);
     if (!TIPOS.includes(e.tipo)) E(`${donde}: tipo "${e.tipo}" no válido (${TIPOS.join(", ")}).`);
-    if (!String(e.narracion ?? "").trim()) E(`${donde}: falta la narración.`);
+    // Una escena animada con subtítulos ocultos puede ser muda (p. ej. un cierre visual sin voz).
+    const muda = e.tipo === "animada" && e.subtitulos === "ocultos";
+    if (!String(e.narracion ?? "").trim() && !muda) E(`${donde}: falta la narración.`);
     if (e.personaje?.pose && !POSES.includes(e.personaje.pose)) E(`${donde}: pose "${e.personaje.pose}" no existe (${POSES.join(", ")}).`);
     if (e.personaje?.expresion && !EXPRESIONES.includes(e.personaje.expresion)) E(`${donde}: expresión "${e.personaje.expresion}" no existe.`);
     if (e.acento && !ACENTOS.includes(e.acento)) E(`${donde}: acento "${e.acento}" no existe (${ACENTOS.join(", ")}).`);

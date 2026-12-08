@@ -87,7 +87,7 @@ const Coronas: React.FC<{ x: number; y: number; luz: number }> = ({ x, y, luz })
 );
 
 // Ciudad amurallada en llamas, en silueta contra el horizonte.
-const CiudadEnLlamas: React.FC<{ y: number; semilla?: number }> = ({ y, semilla = 0 }) => {
+export const CiudadEnLlamas: React.FC<{ y: number; semilla?: number }> = ({ y, semilla = 0 }) => {
   const torres = Array.from({ length: 16 }, (_, i) => ({ x: -200 + i * 95 + az(i + semilla) * 30, h: 50 + az(i * 3 + semilla) * 110, w: 40 + az(i * 5) * 50 }));
   return (
     <>
@@ -134,7 +134,7 @@ const Gancho: React.FC<PE> = ({ escena }) => {
   const p4 = ent(f, tAzote - 30, tAzote + 18, Easing.inOut(Easing.quad));
   const texto = ent(f, tAzote - 12, tAzote + 18);
   const emerge = ent(f, 0, 22, Easing.out(Easing.cubic));
-  const destello = 1 - ent(f, 0, 10);
+  const destello = 1 - ent(f, 0, 8);
   const luzPlato = ent(f, tPlatos + 8, tPlatos + 26) * (1 - ent(f, tAzote, tAzote + 40) * 0.6);
   const luzCoronas = ent(f, tImperios + 6, tImperios + 26) * (1 - ent(f, tAzote, tAzote + 40) * 0.6);
   return (
@@ -152,8 +152,8 @@ const Gancho: React.FC<PE> = ({ escena }) => {
               <path d="M -400 1420 Q 160 1110 520 1062 Q 600 1050 690 1064 Q 1050 1120 1500 1400 L 1500 2300 L -400 2300 Z" fill="#1E1410" />
               <path d="M -400 1420 Q 160 1110 520 1062 Q 600 1050 690 1064 Q 1050 1120 1500 1400" stroke="#C2602A" strokeWidth={5} fill="none" opacity={0.55} />
             </svg>
-            <Humo x={560} y={1120} n={8} alto={420} ancho={240} op={0.85 * (1 - emerge * 0.75)} vel={0.5} color="#3A2E2A" semilla={20} />
-            <div style={{ opacity: 0.35 + 0.65 * emerge, translate: `0px ${(1 - emerge) * 40}px` }}>
+            <Humo x={560} y={1120} n={8} alto={420} ancho={240} op={0.3 * (1 - emerge * 0.6)} vel={0.5} color="#3A2E2A" semilla={20} />
+            <div style={{ opacity: 0.88 + 0.12 * emerge, translate: `0px ${(1 - emerge) * 40}px` }}>
               <Jinete x={600} y={1066} e={1.32} quieto silueta="#0B0705" />
             </div>
           </Capa>
@@ -162,9 +162,13 @@ const Gancho: React.FC<PE> = ({ escena }) => {
               <path d="M -300 1250 Q 300 1196 600 1206 Q 950 1214 1400 1262 L 1400 2400 L -300 2400 Z" fill="#140D0A" />
               <path d="M -300 1250 Q 300 1196 600 1206 Q 950 1214 1400 1262" stroke="#8A4A24" strokeWidth={4} fill="none" opacity={0.6} />
             </svg>
-            <PlatoMadera x={380} y={1282} luz={luzPlato} />
-            <VasoMadera x={250} y={1286} e={0.8} />
-            <Coronas x={700} y={1296} luz={luzCoronas} />
+            <div style={{ opacity: ent(f, tPlatos - 16, tPlatos + 4) }}>
+              <PlatoMadera x={380} y={1282} luz={luzPlato} />
+              <VasoMadera x={250} y={1286} e={0.8} />
+            </div>
+            <div style={{ opacity: ent(f, tImperios - 10, tImperios + 8) }}>
+              <Coronas x={700} y={1296} luz={luzCoronas} />
+            </div>
             <HiloDorado puntos={S1} progreso={p1} desde={Math.max(0, p1 - 0.55) + ent(f, tPlatos, tPlatos + 30) * 0.6} grosor={7} />
             <HiloDorado puntos={S2} progreso={p2} desde={ent(f, tImperios, tImperios + 30) * 0.9} grosor={7} cabeza={p3 <= 0} />
             <HiloDorado puntos={S3} progreso={p3} desde={ent(f, tAzote - 20, tAzote + 6) * 0.95} grosor={7} cabeza={p4 <= 0} />
@@ -177,10 +181,10 @@ const Gancho: React.FC<PE> = ({ escena }) => {
           </Capa>
         </Camara>
         <Brasas x={0} y={300} ancho={1080} alto={1500} n={46} semilla={2} />
-        <AbsoluteFill style={{ background: "#FFC27A", opacity: destello * 0.55, mixBlendMode: "screen" }} />
+        <AbsoluteFill style={{ background: "#FFC27A", opacity: destello * 0.12, mixBlendMode: "screen" }} />
         {/* FLAGELLUM DEI · AZOTE DE DIOS: el hilo lo graba en el aire */}
         <div style={{ position: "absolute", left: 0, right: 0, top: 296, textAlign: "center", clipPath: `inset(-40px ${100 - texto * 100}% -40px -10px)` }}>
-          <div style={{ fontFamily: FUENTE_SERIFA, fontWeight: 700, fontSize: 104, letterSpacing: 6, color: HP.dorado, textShadow: `0 0 26px rgba(212,175,55,0.7), 0 6px 14px rgba(0,0,0,0.8)` }}>FLAGELLUM DEI</div>
+          <div style={{ fontFamily: FUENTE_SERIFA, fontWeight: 700, fontSize: 94, letterSpacing: 5, color: HP.dorado, textShadow: `0 0 26px rgba(212,175,55,0.7), 0 6px 14px rgba(0,0,0,0.8)` }}>FLAGELLUM DEI</div>
           <div style={{ marginTop: 6, fontFamily: FUENTE_TITULO, fontWeight: 900, fontSize: 62, letterSpacing: 8, color: "#FFFFFF", textShadow: "0 4px 16px rgba(0,0,0,0.9)" }}>· AZOTE DE DIOS ·</div>
         </div>
         <Acabado fuerza={1} calido={1} />
@@ -262,8 +266,8 @@ const Origen: React.FC<PE> = ({ escena }) => {
                 </g>
               );
             })}
-            <NombreMapa lon={15} lat={55.2} texto="PUEBLOS GERMÁNICOS" op={empuje} tam={44} color={HP.ocre} />
-            <NombreMapa lon={14} lat={43.4} texto="IMPERIO ROMANO" op={limes} tam={46} color={HP.bronce} espacio={6} />
+            <NombreMapa lon={15} lat={55.2} texto="PUEBLOS GERMÁNICOS" op={empuje * (1 - ent(f, t434 - 14, t434))} tam={44} color={HP.ocre} />
+            <NombreMapa lon={14} lat={43.4} texto="IMPERIO ROMANO" op={limes * (1 - ent(f, t434 - 14, t434) * 0.85)} tam={46} color={HP.bronce} espacio={6} />
             <NombreMapa lon={57.5} lat={44.5} texto="ASIA CENTRAL →" op={ent(f, tAsia - 10, tAsia + 6) * (1 - ent(f, tFront, tFront + 20))} tam={44} ancla="end" />
             <NombreMapa lon={9.4} lat={51.6} texto="ACTUAL ALEMANIA" op={ent(f, tAlem - 6, tAlem + 8)} tam={58} color={HP.tinta} />
             <NombreMapa lon={50.6} lat={42.2} texto="MAR CASPIO" op={ent(f, tCasp - 6, tCasp + 8)} tam={58} color={HP.tinta} />

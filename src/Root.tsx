@@ -21,6 +21,7 @@ import { PortadaCizana } from "./especiales/cizana/Portada";
 import { PortadaPosturas } from "./especiales/posturas/Portada";
 import { PortadaManila } from "./especiales/manila/Portada";
 import { PortadaRegreso } from "./especiales/regreso/Portada";
+import { PortadaAtila } from "./especiales/atila/Portada";
 import { PortadaPedro } from "./especiales/pedro/Portada";
 import { HojaV2 } from "./especiales/referencia/HojaV2";
 
@@ -44,6 +45,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Portada-san-pedro-boca-abajo" component={PortadaPedro} width={1080} height={1920} fps={30} durationInFrames={1} />
         <Composition id="Portada-regreso-de-jesus" component={PortadaRegreso} width={1080} height={1920} fps={30} durationInFrames={1} />
         <Composition id="Portada-misa-mas-grande-manila" component={PortadaManila} width={1080} height={1920} fps={30} durationInFrames={1} />
+        <Composition id="Portada-2026-12-08-atila" component={PortadaAtila} width={1080} height={1920} fps={30} durationInFrames={1} />
         <Composition id="Portada-posturas-en-misa" component={PortadaPosturas} width={1080} height={1920} fps={30} durationInFrames={1} />
         <Composition id="Portada-trigo-y-cizana" component={PortadaCizana} width={1080} height={1920} fps={30} durationInFrames={1} />
         <Composition id="Portada-senaquerib-185000" component={PortadaSenaquerib} width={1080} height={1920} fps={30} durationInFrames={1} />
