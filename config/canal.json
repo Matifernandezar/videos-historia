@@ -1,7 +1,7 @@
 {
   "canal": "historia",
-  "nombre": "(por definir)",
-  "nombreProvisional": true,
+  "nombre": "El pasado del pasado",
+  "nombreProvisional": false,
   "usuario": "",
   "tema": "Historia general desde el año 1000 hasta la actualidad: hechos, personajes, épocas, mitos y curiosidades, con mirada mundial y atención especial a Argentina y Latinoamérica",
   "alcance": {
@@ -42,7 +42,7 @@
   "formatoPorDefecto": "short",
   "voz": {
     "elegida": true,
-    "voiceId": "tn2nOWiFCLYGJQsW3uvR",
+    "voiceId": "OIIQfA3O2aiStNo6KD4m",
     "nombre": "Anciano sabio rioplatense (Versículo Oculto)",
     "descripcion": "Heredada del canal bíblico. Clon (instant voice clone) en la cuenta de la clave del entorno. Hombre mayor, barítono cálido, narrador pausado; encaja con un narrador documental. Para otra voz, cambiar voiceId/nombre acá (o `voz` en un video.json); las `candidatas` están listadas abajo.",
     "modelo": "eleven_v4",
@@ -87,7 +87,8 @@
         "nota": "Clara, cálida y dinámica"
       }
     ],
-    "voiceIdOriginal": "iNsEODhVgb7loiX9Cw7m"
+    "voiceIdOriginal": "iNsEODhVgb7loiX9Cw7m",
+    "voiceIdAnteriorNoEncontrado": "tn2nOWiFCLYGJQsW3uvR"
   },
   "personaje": {
     "nombre": "(por definir)",
@@ -123,6 +124,15 @@
     ],
     "hostsNota": "Lista SUGERIDA, no verificada: en la sesión donde se armó esta configuración la red devolvía 403 para todos. Antes de producir, probar con curl y sumar al entorno los que hagan falta."
   },
-  "cierre": "La voz invita a comentar y seguir el canal (si `nombre` ya está definido, decirlo; si no, 'seguinos' a secas), sin inventar usuarios ni enlaces. El cierre visual dura 4–6 s.",
-  "lema": "(por definir)"
+  "cierre": "Cierre visual de 4–6 s con el hilo dorado que forma el nombre 'El pasado del pasado' y el lema 'El hilo de la historia'. Si la voz invita a comentar y seguir, sin inventar usuarios ni enlaces.",
+  "lema": "El hilo de la historia",
+  "nombreCompleto": "El pasado del pasado, el hilo de la historia",
+  "paleta": {
+    "fondo": "#0D1B2A",
+    "pergamino": "#E8DCC4",
+    "dorado": "#D4AF37",
+    "bronce": "#8F241E",
+    "ocre": "#6E4F32",
+    "nota": "Paleta fijada por el usuario (video de Atila, 2026-12). El 'hilo dorado' es la identidad del canal: une fechas, rutas y transiciones."
+  }
 }

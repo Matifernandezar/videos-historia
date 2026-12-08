@@ -1,0 +1,97 @@
+{
+  "id": "2026-12-08-atila",
+  "formato": "short",
+  "mostrarSubtitulos": true,
+  "mostrarGuias": false,
+  "personaje": { "oculto": true },
+  "destacarSubtitulos": [
+    "Atila", "Atila,", "hunos", "platos de madera", "arco compuesto asimétrico", "Azote de Dios", "Teodosio Segundo",
+    "6.000 libras de oro", "Honoria", "Campos Cataláunicos", "Flavio Aecio", "Venecia", "Papa León Primero", "río Tisza", "triple ataúd"
+  ],
+  "reemplazosSubtitulos": [
+    { "de": "siglo quinto", "a": "siglo V" },
+    { "de": "siglo cuarto", "a": "siglo IV" },
+    { "de": "después de Cristo", "a": "d. C." },
+    { "de": "cuatrocientos treinta y cuatro", "a": "434" },
+    { "de": "cuatrocientos cuarenta y cinco", "a": "445" },
+    { "de": "cuatrocientos cuarenta y uno", "a": "441" },
+    { "de": "cuatrocientos cuarenta y siete", "a": "447" },
+    { "de": "cuatrocientos cincuenta y uno", "a": "451" },
+    { "de": "cuatrocientos cincuenta y dos", "a": "452" },
+    { "de": "cuatrocientos cincuenta y tres", "a": "453" },
+    { "de": "cuatrocientos cincuenta y cuatro", "a": "454" },
+    { "de": "cuatrocientos cincuenta", "a": "450" },
+    { "de": "ciento cincuenta", "a": "150" },
+    { "de": "setenta", "a": "70" },
+    { "de": "seis mil", "a": "6.000" },
+    { "de": "dos mil cien", "a": "2.100" },
+    { "de": "setecientos", "a": "700" },
+    { "de": "Tisa", "a": "Tisza" }
+  ],
+  "musica": { "archivo": "musica.mp3", "volumen": 0.1 },
+  "pausas": [],
+  "escenas": [
+    {
+      "id": "gancho",
+      "tipo": "animada",
+      "componente": "atila/gancho",
+      "narracion": "En el siglo quinto después de Cristo, un líder nómada austero que comía en platos de madera puso de rodillas a los dos imperios romanos y se ganó el apodo de Azote de Dios."
+    },
+    {
+      "id": "origen",
+      "tipo": "animada",
+      "componente": "atila/origen",
+      "narracion": "Los hunos eran una confederación de tribus nómadas de Asia Central que, en el siglo cuarto después de Cristo, invadieron Europa y empujaron a los pueblos germánicos contra las fronteras de Roma. En el cuatrocientos treinta y cuatro después de Cristo, Atila asumió el mando junto a su hermano Bleda. En el cuatrocientos cuarenta y cinco después de Cristo, Bleda murió, presuntamente asesinado por orden de Atila, dejándolo como único gobernante de un imperio que iba desde Alemania hasta el mar Caspio."
+    },
+    {
+      "id": "prisco",
+      "tipo": "animada",
+      "componente": "atila/prisco",
+      "narracion": "Según el historiador bizantino Prisco, que cenó con él, Atila era de baja estatura, pecho ancho y austeridad extrema: mientras sus generales ostentaban oro saqueado, él vestía ropas simples y comía en platos de madera para proyectar autoridad."
+    },
+    {
+      "id": "ejercito",
+      "tipo": "animada",
+      "componente": "atila/ejercito",
+      "narracion": "Su ejército se basaba en la caballería ligera ultra rápida y el arco compuesto asimétrico, capaz de perforar armaduras a más de ciento cincuenta metros. Además, incorporó ingenieros romanos desertores para construir catapultas y torres de asedio. Los cronistas cristianos lo llamaron Flagellum Dei, Azote de Dios, viéndolo como un castigo divino. Atila usó esa reputación de brutalidad para lograr que ciudades enteras se rindieran sin pelear."
+    },
+    {
+      "id": "oriente",
+      "tipo": "animada",
+      "componente": "atila/oriente",
+      "narracion": "Entre el cuatrocientos cuarenta y uno y el cuatrocientos cuarenta y siete después de Cristo, tras arrasar más de setenta ciudades en los Balcanes, obligó al emperador Teodosio Segundo a pagar un rescate inmediato de seis mil libras de oro y un tributo anual de dos mil cien libras, unos setecientos kilogramos de oro por año, para no atacar Constantinopla."
+    },
+    {
+      "id": "honoria",
+      "tipo": "animada",
+      "componente": "atila/honoria",
+      "narracion": "En el cuatrocientos cincuenta después de Cristo, Honoria, hermana del emperador de Occidente, le envió su anillo pidiendo ayuda para evitar una boda arreglada. Atila lo tomó como propuesta de matrimonio y exigió la mitad del Imperio Occidental como dote. Ante la negativa, invadió."
+    },
+    {
+      "id": "catalaunicos",
+      "tipo": "animada",
+      "componente": "atila/catalaunicos",
+      "narracion": "En el cuatrocientos cincuenta y uno después de Cristo, en la Batalla de los Campos Cataláunicos, en la actual Francia, el general romano Flavio Aecio se alió con sus antiguos enemigos, los visigodos, logrando frenar a Atila en la última gran victoria militar de Roma en Occidente."
+    },
+    {
+      "id": "italia",
+      "tipo": "animada",
+      "componente": "atila/italia",
+      "narracion": "Al año siguiente, en el cuatrocientos cincuenta y dos después de Cristo, invadió Italia y destruyó Aquilea, cuyos refugiados fundaron Venecia. Se detuvo antes de atacar Roma tras reunirse con el Papa León Primero. Aunque la leyenda lo atribuyó a un milagro, los motivos reales fueron la peste y el hambre en sus tropas, sumado al miedo a quedar atrapado por refuerzos bizantinos."
+    },
+    {
+      "id": "muerte",
+      "tipo": "animada",
+      "componente": "atila/muerte",
+      "narracion": "En el cuatrocientos cincuenta y tres después de Cristo, tras beber en exceso en su boda con la princesa Ildico, murió ahogado por una hemorragia nasal mientras dormía. Según las crónicas, sus hombres desviaron el río Tisa, en Hungría, lo enterraron en un triple ataúd de oro, plata y hierro, devolvieron el río a su cauce y ejecutaron a los sepultureros para ocultar el lugar. Sin él, sus hijos pelearon por el poder y en apenas un año, en el cuatrocientos cincuenta y cuatro después de Cristo, los pueblos sometidos se rebelaron, disolviendo el Imperio Huno."
+    },
+    {
+      "id": "cierre",
+      "tipo": "animada",
+      "componente": "atila/cierre",
+      "narracion": "",
+      "subtitulos": "ocultos",
+      "lema": "El hilo de la historia"
+    }
+  ]
+}
