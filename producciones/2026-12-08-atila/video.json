@@ -3,33 +3,142 @@
   "formato": "short",
   "mostrarSubtitulos": true,
   "mostrarGuias": false,
-  "personaje": { "oculto": true },
+  "personaje": {
+    "oculto": true
+  },
   "destacarSubtitulos": [
-    "Atila", "Atila,", "hunos", "platos de madera", "arco compuesto asimétrico", "Azote de Dios", "Teodosio Segundo",
-    "6.000 libras de oro", "Honoria", "Campos Cataláunicos", "Flavio Aecio", "Venecia", "Papa León Primero", "río Tisza", "triple ataúd"
+    "Atila",
+    "Atila,",
+    "hunos",
+    "platos de madera",
+    "arco compuesto asimétrico",
+    "Azote de Dios",
+    "Teodosio Segundo",
+    "6.000 libras de oro",
+    "Honoria",
+    "Campos Cataláunicos",
+    "Flavio Aecio",
+    "Venecia",
+    "Papa León Primero",
+    "río Tisza",
+    "triple ataúd"
   ],
   "reemplazosSubtitulos": [
-    { "de": "siglo quinto", "a": "siglo V" },
-    { "de": "siglo cuarto", "a": "siglo IV" },
-    { "de": "después de Cristo", "a": "d. C." },
-    { "de": "cuatrocientos treinta y cuatro", "a": "434" },
-    { "de": "cuatrocientos cuarenta y cinco", "a": "445" },
-    { "de": "cuatrocientos cuarenta y uno", "a": "441" },
-    { "de": "cuatrocientos cuarenta y siete", "a": "447" },
-    { "de": "cuatrocientos cincuenta y uno", "a": "451" },
-    { "de": "cuatrocientos cincuenta y dos", "a": "452" },
-    { "de": "cuatrocientos cincuenta y tres", "a": "453" },
-    { "de": "cuatrocientos cincuenta y cuatro", "a": "454" },
-    { "de": "cuatrocientos cincuenta", "a": "450" },
-    { "de": "ciento cincuenta", "a": "150" },
-    { "de": "setenta", "a": "70" },
-    { "de": "seis mil", "a": "6.000" },
-    { "de": "dos mil cien", "a": "2.100" },
-    { "de": "setecientos", "a": "700" },
-    { "de": "Tisa", "a": "Tisza" }
+    {
+      "de": "siglo quinto",
+      "a": "siglo V"
+    },
+    {
+      "de": "siglo cuarto",
+      "a": "siglo IV"
+    },
+    {
+      "de": "después de Cristo",
+      "a": "d. C."
+    },
+    {
+      "de": "cuatrocientos treinta y cuatro",
+      "a": "434"
+    },
+    {
+      "de": "cuatrocientos cuarenta y cinco",
+      "a": "445"
+    },
+    {
+      "de": "cuatrocientos cuarenta y uno",
+      "a": "441"
+    },
+    {
+      "de": "cuatrocientos cuarenta y siete",
+      "a": "447"
+    },
+    {
+      "de": "cuatrocientos cincuenta y uno",
+      "a": "451"
+    },
+    {
+      "de": "cuatrocientos cincuenta y dos",
+      "a": "452"
+    },
+    {
+      "de": "cuatrocientos cincuenta y tres",
+      "a": "453"
+    },
+    {
+      "de": "cuatrocientos cincuenta y cuatro",
+      "a": "454"
+    },
+    {
+      "de": "cuatrocientos cincuenta",
+      "a": "450"
+    },
+    {
+      "de": "ciento cincuenta",
+      "a": "150"
+    },
+    {
+      "de": "setenta",
+      "a": "70"
+    },
+    {
+      "de": "seis mil",
+      "a": "6.000"
+    },
+    {
+      "de": "dos mil cien",
+      "a": "2.100"
+    },
+    {
+      "de": "setecientos",
+      "a": "700"
+    },
+    {
+      "de": "Tisa",
+      "a": "Tisza"
+    }
   ],
-  "musica": { "archivo": "musica.mp3", "volumen": 0.1 },
-  "pausas": [],
+  "musica": {
+    "archivo": "musica.mp3",
+    "volumen": 0.1
+  },
+  "pausas": [
+    {
+      "enSeg": 11.76,
+      "duracionSeg": 0.3
+    },
+    {
+      "enSeg": 43.62,
+      "duracionSeg": 0.3
+    },
+    {
+      "enSeg": 90.44,
+      "duracionSeg": 0.3
+    },
+    {
+      "enSeg": 131.1,
+      "duracionSeg": 0.3
+    },
+    {
+      "enSeg": 148.6,
+      "duracionSeg": 0.3
+    },
+    {
+      "enSeg": 172.82,
+      "duracionSeg": 0.3
+    },
+    {
+      "enSeg": 182.88,
+      "duracionSeg": 0.3
+    },
+    {
+      "enSeg": 196.4,
+      "duracionSeg": 0.3
+    },
+    {
+      "enSeg": 208.3,
+      "duracionSeg": 5.25
+    }
+  ],
   "escenas": [
     {
       "id": "gancho",
@@ -91,7 +200,8 @@
       "componente": "atila/cierre",
       "narracion": "",
       "subtitulos": "ocultos",
-      "lema": "El hilo de la historia"
+      "lema": "El hilo de la historia",
+      "desfaseInicioSeg": 0.8
     }
   ]
 }
