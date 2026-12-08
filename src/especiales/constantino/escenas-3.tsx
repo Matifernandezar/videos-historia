@@ -466,7 +466,7 @@ const Solido19: React.FC<PropsEscena> = () => {
         </AbsoluteFill>
       ) : null}
       {moneda > 0 ? (
-        <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, transform: `translateY(${-subir * 170}px) scale(${0.3 + 0.7 * moneda - subir * 0.25})`, transformOrigin: "540px 900px", opacity: Math.min(1, moneda * 1.5) }}>
+        <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, transform: `translateY(${-90 - subir * 80}px) scale(${0.3 + 0.62 * moneda - subir * 0.17})`, transformOrigin: "540px 900px", opacity: Math.min(1, moneda * 1.5) }}>
           <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
             <circle cx={540} cy={900} r={420} fill={HIS.dorado} opacity={0.12} />
           </svg>
@@ -475,8 +475,8 @@ const Solido19: React.FC<PropsEscena> = () => {
       ) : null}
       <Particulas tipo="oro" n={40} semilla={51} opacidad={moneda} />
       <TituloGrande antes="El" destacado="Sólido" aparece={fSol} hasta={fSet - 6} y={200} tam={100} />
-      <Placa texto="4,5 GRAMOS DE ORO" aparece={fGra - 2} hasta={fSet - 6} y={1330} tam={40} />
-      <Etiqueta texto="1/72 de libra romana" x={540} y={1410} aparece={fGra + 10} hasta={fSet - 6} tam={26} fondo={false} color={HIS.pergaminoOsc} />
+      <Placa texto="4,5 GRAMOS DE ORO" aparece={fGra - 2} hasta={fSet - 6} y={1235} tam={40} />
+      <Etiqueta texto="1/72 de libra romana" x={540} y={1305} aparece={fGra + 10} hasta={fSet - 6} tam={26} fondo={false} color={HIS.pergaminoOsc} />
       <Lienzo>
         <HiloDorado d={linea} progreso={lerp(f, fSet - 4, fSet + 30, 0, 1)} grosor={8} />
       </Lienzo>

@@ -103,9 +103,58 @@
   ],
   "musica": {
     "archivo": "musica.mp3",
-    "volumen": 0.12
+    "volumen": 0.1
   },
-  "pausas": [],
+  "pausas": [
+    {
+      "enSeg": 12.415,
+      "duracionSeg": 0.5
+    },
+    {
+      "enSeg": 38.384,
+      "duracionSeg": 0.4
+    },
+    {
+      "enSeg": 72.329,
+      "duracionSeg": 0.4
+    },
+    {
+      "enSeg": 114.457,
+      "duracionSeg": 0.3
+    },
+    {
+      "enSeg": 147.755,
+      "duracionSeg": 0.4
+    },
+    {
+      "enSeg": 182.838,
+      "duracionSeg": 0.4
+    },
+    {
+      "enSeg": 220.489,
+      "duracionSeg": 0.4
+    },
+    {
+      "enSeg": 238.731,
+      "duracionSeg": 0.4
+    },
+    {
+      "enSeg": 282.771,
+      "duracionSeg": 0.4
+    },
+    {
+      "enSeg": 311.809,
+      "duracionSeg": 0.4
+    },
+    {
+      "enSeg": 322.196,
+      "duracionSeg": 0.4
+    },
+    {
+      "enSeg": 339.3,
+      "duracionSeg": 4.6
+    }
+  ],
   "escenas": [
     {
       "id": "gancho",
