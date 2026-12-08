@@ -16,14 +16,14 @@ Nota: el desvío del río aparece en tradiciones posteriores; la crónica de Jor
 
 Capítulos:
 0:00 El Azote de Dios
-0:15 Los hunos y el ascenso de Atila
-0:51 El retrato de Prisco
-1:08 Caballería, arco y terror
-1:37 La extorsión a Constantinopla
-2:03 El anillo de Honoria
-2:22 Campos Cataláunicos (451)
-2:43 Italia y el papa León I (452)
-3:10 Muerte y tumba del río Tisza (453–454)
+0:12 Los hunos y el ascenso de Atila
+0:44 El retrato de Prisco
+1:00 Caballería, arco y terror
+1:31 La extorsión a Constantinopla
+1:53 El anillo de Honoria
+2:12 Campos Cataláunicos (451)
+2:30 Italia y el papa León I (452)
+2:54 Muerte y tumba del río Tisza (453–454)
 
 Fuentes:
 - [F1] Prisco de Panión, Historia (embajada de 449), trad. J. B. Bury. https://sourcebooks.fordham.edu/source/priscus1.asp

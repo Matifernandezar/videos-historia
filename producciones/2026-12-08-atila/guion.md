@@ -1,6 +1,6 @@
 # Guion — Atila, el Azote de Dios
 
-- **Formato:** vertical 1080×1920, 30 fps · duración: la del guion (≈ 3 min 50 s de voz + cierre de 5 s)
+- **Formato:** vertical 1080×1920, 30 fps · duración: la del guion (3 min 28 s de voz + pausas + cierre de 5,5 s = 3 min 37 s)
 - **Tipo:** biografía / relato cronológico
 - **Época y lugar:** siglo V d. C. · estepa, Balcanes, Galia, Italia, llanura húngara (tema anterior al año 1000 por pedido del usuario)
 - **Idea central:** un rey austero que extorsionó a los dos imperios romanos y murió de forma inesperada.
