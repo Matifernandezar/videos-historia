@@ -75,13 +75,19 @@ export const MapaRomano: React.FC<{
             <pattern id="mapa-olas" width="60" height="34" patternUnits="userSpaceOnUse">
               <path d="M 0 20 Q 15 10 30 20 T 60 20" stroke="#E8DCC4" strokeWidth={1.6} fill="none" opacity={0.12} />
             </pattern>
+            <clipPath id="mapa-hoja">
+              <rect x={0} y={0} width={MED.ancho} height={MED.alto} />
+            </clipPath>
             <radialGradient id="mapa-borde" cx="50%" cy="50%" r="72%">
               <stop offset="0.72" stopColor="#000" stopOpacity={0} />
               <stop offset="1" stopColor="#1A1208" stopOpacity={0.75} />
             </radialGradient>
           </defs>
-          <rect x={-400} y={-400} width={MED.ancho + 800} height={MED.alto + 800} fill="url(#mapa-mar)" />
-          <rect x={-400} y={-400} width={MED.ancho + 800} height={MED.alto + 800} fill="url(#mapa-olas)" />
+          {/* La hoja del mapa: sombra sobre la mesa oscura, recorte y marco dorado (al alejarse se ve como un mapa iluminado) */}
+          <rect x={14} y={22} width={MED.ancho} height={MED.alto} fill="#000" opacity={0.45} />
+          <g clipPath="url(#mapa-hoja)">
+          <rect x={0} y={0} width={MED.ancho} height={MED.alto} fill="url(#mapa-mar)" />
+          <rect x={0} y={0} width={MED.ancho} height={MED.alto} fill="url(#mapa-olas)" />
           <path d={TIERRA_MED} fill="#2A2014" opacity={0.25} transform="translate(6 8)" />
           <path d={TIERRA_MED} fill={tierra} stroke={HIS.sepia} strokeWidth={2.4 * Math.min(2, k)} strokeLinejoin="round" />
           <path d={TIERRA_MED} fill="none" stroke={HIS.sepia} strokeWidth={1.2 * Math.min(2, k)} opacity={0.35} transform="translate(-5 -4)" />
@@ -98,7 +104,10 @@ export const MapaRomano: React.FC<{
           {rios.map((r) =>
             RIOS_MED[r.nombre] ? <path key={r.nombre} d={RIOS_MED[r.nombre]} stroke={r.color ?? "#5E8CA8"} strokeWidth={5 * Math.min(2.5, k)} fill="none" opacity={cl(r.o)} strokeLinecap="round" strokeLinejoin="round" /> : null,
           )}
-          <rect x={-400} y={-400} width={MED.ancho + 800} height={MED.alto + 800} fill="url(#mapa-borde)" />
+          <rect x={0} y={0} width={MED.ancho} height={MED.alto} fill="url(#mapa-borde)" />
+          </g>
+          <rect x={0} y={0} width={MED.ancho} height={MED.alto} fill="none" stroke={HIS.dorado} strokeWidth={10} opacity={0.85} />
+          <rect x={22} y={22} width={MED.ancho - 44} height={MED.alto - 44} fill="none" stroke={HIS.dorado} strokeWidth={3} opacity={0.55} />
         </svg>
       </div>
       {encima ? encima(P, { x: t.x, y: t.y, z: t.z }) : null}

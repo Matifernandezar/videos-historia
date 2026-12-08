@@ -91,14 +91,24 @@ const Bosforo: React.FC<{ tres: number; muro: number; nombres: number; ciudad: n
   return (
     <svg width={10} height={10} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
       <defs>
+        <radialGradient id="bosforo-desvanece" cx="0.46" cy="0.62" r="0.5">
+          <stop offset="0.4" stopColor="#fff" />
+          <stop offset="1" stopColor="#000" />
+        </radialGradient>
+        <mask id="bosforo-mascara" maskContentUnits="objectBoundingBox">
+          <rect x={0} y={0} width={1} height={1} fill="url(#bosforo-desvanece)" />
+        </mask>
         <pattern id="bosforo-olas" width="50" height="28" patternUnits="userSpaceOnUse">
           <path d="M 0 16 Q 12 8 25 16 T 50 16" stroke="#E8DCC4" strokeWidth={1.4} fill="none" opacity={0.14} />
         </pattern>
       </defs>
-      <rect x={-600} y={-600} width={2800} height={2400} fill="#36586A" />
-      <rect x={-600} y={-600} width={2800} height={2400} fill="url(#bosforo-olas)" transform={`translate(${(f * 0.6) % 50} 0)`} />
-      <path d={poly(EUROPA)} fill="#E3D3B0" stroke={HIS.sepia} strokeWidth={4} strokeLinejoin="round" />
-      <path d={poly(ASIA)} fill="#D9C8A2" stroke={HIS.sepia} strokeWidth={4} strokeLinejoin="round" />
+      <rect x={-6000} y={-6000} width={14000} height={14000} fill="#36586A" />
+      <rect x={-6000} y={-6000} width={14000} height={14000} fill="url(#bosforo-olas)" transform={`translate(${(f * 0.6) % 50} 0)`} />
+      {/* La tierra se desvanece en los bordes del recorte (sin cortes rectos al alejarse) */}
+      <g mask="url(#bosforo-mascara)">
+        <path d={poly(EUROPA)} fill="#E3D3B0" stroke={HIS.sepia} strokeWidth={4} strokeLinejoin="round" />
+        <path d={poly(ASIA)} fill="#D9C8A2" stroke={HIS.sepia} strokeWidth={4} strokeLinejoin="round" />
+      </g>
       {Array.from({ length: 40 }, (_, i) => {
         const [x, y] = pb(28.82 + azar(i) * 0.12, 41.03 + azar(i * 3) * 0.12);
         return <path key={i} d={`M ${x - 14} ${y + 8} L ${x} ${y - 10} L ${x + 14} ${y + 8}`} stroke="#A8946E" strokeWidth={3} fill="none" opacity={0.6} />;
@@ -140,7 +150,7 @@ const Bizancio: React.FC<PropsEscena> = () => {
   const mapa = lerp(f, 0, fBiz - 4, 0, 1);
   const [bx, by] = pb(28.975, 41.012);
   const tomas = crecientes([
-    { f: 0, x: bx, y: by, z: 0.18 },
+    { f: 0, x: bx, y: by, z: 0.3 },
     { f: fBiz, x: bx, y: by, z: 0.55 },
     { f: fEur, x: bx + 60, y: by - 120, z: 0.42 },
     { f: fTre, x: bx - 40, y: by - 40, z: 0.85 },
@@ -428,7 +438,7 @@ const Bautismo: React.FC<PropsEscena> = () => {
               })
             : null}
         </svg>
-        <Etiqueta texto="Manto púrpura, a un lado" x={190} y={1230} aparece={8} hasta={fBau} tam={24} />
+        <Etiqueta texto="Manto púrpura, a un lado" x={300} y={1230} aparece={8} hasta={fBau} tam={24} />
       </Camara>
       <Particulas tipo="polvo" n={30} semilla={81} />
       <Placa texto="MAYO · 337 D.C." aparece={fBau - 4} y={320} />
@@ -463,7 +473,7 @@ const Final: React.FC<PropsEscena> = () => {
   const fVez = useFinDePalabra("vez", 0.86);
   const fin = Math.min(duracion - 60, fVez + 10);
   const pRuta = lerp(f, fEpo, fSac + 20, 0, 1, Easing.inOut(Easing.sin));
-  const tomas = crecientes([tomaEn(0, 13, 46, 0.42), tomaEn(fSac, 17, 44, 0.44), tomaEn(Math.max(fSac + 1, fin), 17, 44, 0.46)]);
+  const tomas = crecientes([tomaEn(0, 6, 48, 0.5), tomaEn(fGue, 14, 44, 0.5), tomaEn(fSac + 10, 21, 42, 0.62), tomaEn(Math.max(fSac + 11, fin), 21, 42, 0.64)]);
   return (
     <Escena entrada="fundido">
       <MapaRomano
@@ -477,7 +487,7 @@ const Final: React.FC<PropsEscena> = () => {
               <HiloDorado d={ruta(P, TRAYECTORIA.map((x) => x.ll))} progreso={pRuta} grosor={7} />
             </Lienzo>
             {TRAYECTORIA.map((x, i) => (
-              <PuntoCiudad key={x.t} P={P} lon={x.ll[0]} lat={x.ll[1]} nombre={x.t} aparece={fEpo + (i / (TRAYECTORIA.length - 1)) * (fSac + 20 - fEpo) - 6} lado={i === 0 ? "der" : i === 1 ? "abajo" : i === 2 ? "izq" : i === 3 ? "abajo" : i === 4 ? "arriba" : "der"} tam={i >= 3 ? 22 : 26} latido={false} />
+              <PuntoCiudad key={x.t} P={P} lon={x.ll[0]} lat={x.ll[1]} nombre={x.t} aparece={fEpo + (i / (TRAYECTORIA.length - 1)) * (fSac + 20 - fEpo) - 6} lado={i === 0 ? "der" : i === 1 ? "izq" : i === 2 ? "izq" : i === 3 ? "abajo" : i === 4 ? "izq" : "der"} tam={i >= 3 ? 22 : 26} latido={false} />
             ))}
           </>
         )}

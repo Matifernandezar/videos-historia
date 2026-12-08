@@ -388,7 +388,7 @@ const Credo: React.FC<PropsEscena> = () => {
       <div style={{ position: "absolute", left: 0, right: 0, top: 190, textAlign: "center", opacity: lerp(f, fReu, fReu + 8, 0, 1) * (1 - lerp(f, fCre - 6, fCre + 4, 0, 1)) }}>
         <div style={{ fontFamily: FUENTE_TITULO, fontWeight: 900, fontSize: 120, color: HIS.oro, textShadow: "0 6px 20px rgba(0,0,0,0.8)" }}>+{cuenta}</div>
         <div style={{ fontFamily: FUENTE_TEXTO, fontWeight: 800, fontSize: 44, color: HIS.pergamino, letterSpacing: 6, textShadow: "0 2px 10px rgba(0,0,0,0.9)" }}>OBISPOS</div>
-        <div style={{ fontFamily: FUENTE_TEXTO, fontWeight: 600, fontSize: 26, color: HIS.pergaminoOsc, marginTop: 10, textShadow: "0 2px 8px rgba(0,0,0,0.9)" }}>las cifras antiguas van de 250 a 318</div>
+        <div style={{ fontFamily: FUENTE_TEXTO, fontWeight: 700, fontSize: 34, color: HIS.pergamino, marginTop: 10, textShadow: "0 2px 8px rgba(0,0,0,0.95)" }}>las cifras antiguas van de 250 a 318</div>
       </div>
       <Etiqueta texto="Constantino abre el concilio" x={540} y={1240} aparece={fPre} hasta={fCre - 4} tam={32} color={HIS.oro} />
       <Rollo cx={540} y={380} w={800} h={640} apertura={abre}>
@@ -422,7 +422,7 @@ const Solido19: React.FC<PropsEscena> = () => {
   const fGra = useMomento("gramos", 0.5);
   const fSet = useMomento("setecientos", 0.75);
   const fDol = useMomento("dólar", 0.92);
-  const grafico = lerp(f, fHip - 8, fHip + 26, 0, 1) * (1 - lerp(f, fSol - 4, fSol + 8, 0, 1));
+  const grafico = lerp(f, 2, 16, 0, 1) * (1 - lerp(f, fSol - 4, fSol + 8, 0, 1));
   const moneda = lerp(f, fSol - 4, fSol + 14, 0, 1, Easing.out(Easing.back(1.4)));
   const giro = lerp(f, fSol - 4, fSol + 40, -1.5, 0, Easing.out(Easing.cubic)) + Math.sin(f / 30) * 0.06;
   const subir = lerp(f, fSet - 10, fSet + 10, 0, 1, Easing.inOut(Easing.cubic));
@@ -452,7 +452,7 @@ const Solido19: React.FC<PropsEscena> = () => {
           <Lienzo>
             <line x1={140} y1={1260} x2={960} y2={1260} stroke={HIS.pergaminoOsc} strokeWidth={3} />
             <line x1={140} y1={1260} x2={140} y2={560} stroke={HIS.pergaminoOsc} strokeWidth={3} />
-            <path d={caminoSuave(precios)} pathLength={1} stroke={HIS.carmesiClaro} strokeWidth={10} fill="none" strokeLinecap="round" style={{ strokeDasharray: `${lerp(f, fHip - 8, fHip + 26, 0, 1)} 2` }} />
+            <path d={caminoSuave(precios)} pathLength={1} stroke={HIS.carmesiClaro} strokeWidth={10} fill="none" strokeLinecap="round" style={{ strokeDasharray: `${lerp(f, 8, fHip + 26, 0, 1, Easing.in(Easing.quad))} 2` }} />
             {Array.from({ length: 7 }, (_, i) => (
               <g key={i} transform={`translate(${220 + i * 110} ${1360 + (i % 2) * 20}) rotate(${i * 23})`}>
                 <circle r={40} fill="#7A6A52" stroke="#4A3E2E" strokeWidth={4} />
@@ -460,7 +460,8 @@ const Solido19: React.FC<PropsEscena> = () => {
               </g>
             ))}
           </Lienzo>
-          <Etiqueta texto="PRECIOS" x={160} y={540} aparece={fHip - 6} tam={28} ancla="izq" fondo={false} color={HIS.pergaminoOsc} />
+          <TituloGrande antes="Reforma" destacado="económica" aparece={2} hasta={fHip - 8} y={250} tam={76} />
+          <Etiqueta texto="PRECIOS" x={160} y={540} aparece={4} tam={28} ancla="izq" fondo={false} color={HIS.pergaminoOsc} />
           <TituloGrande destacado="Hiperinflación" aparece={fHip - 4} y={250} tam={84} color={HIS.carmesiClaro} />
         </AbsoluteFill>
       ) : null}

@@ -497,7 +497,7 @@ export const Rollo: React.FC<{ cx: number; y: number; w: number; h: number; aper
   const a = cl(apertura);
   const ancho = Math.max(4, w * a);
   return (
-    <div style={{ position: "absolute", left: cx - ancho / 2 - 30, top: y, width: ancho + 60, height: h }}>
+    <div style={{ position: "absolute", left: cx - ancho / 2 - 30, top: y, width: ancho + 60, height: h, opacity: cl(apertura / 0.06), transform: `translateY(${(1 - cl(apertura / 0.25)) * 40}px)` }}>
       <div style={{ position: "absolute", left: 30, top: 10, width: ancho, height: h - 20, overflow: "hidden", background: `linear-gradient(180deg, ${color}, #D9C9A6)`, boxShadow: "0 20px 50px rgba(0,0,0,0.55), inset 0 0 40px rgba(120,90,40,0.35)" }}>
         <div style={{ position: "absolute", left: (ancho - w) / 2, top: 0, width: w, height: h - 20 }}>{children}</div>
       </div>
