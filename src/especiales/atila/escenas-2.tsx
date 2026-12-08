@@ -218,7 +218,7 @@ const Ejercito: React.FC<PE> = ({ escena }) => {
             </svg>
             {vuelo > 0 && vuelo < 1 ? <Flecha x={flechaX} y={980} e={1.2} /> : null}
             {vuelo >= 1 ? <Flecha x={fx1 - 50} y={980} e={1.2} ang={4} /> : null}
-            <HiloDorado puntos={React.useMemo(() => [[fx0, 980], [fx1 - 40, 980]] as P[], [])} progreso={vuelo} desde={Math.max(0, vuelo - 0.5)} grosor={5} cabeza={false} />
+            <HiloDorado puntos={[[fx0, 980], [fx1 - 40, 980]] as P[]} progreso={vuelo} desde={Math.max(0, vuelo - 0.5)} grosor={5} cabeza={false} />
             <Coraza x={930} y={1000} golpe={golpe} />
             <Destello x={890} y={980} en={tPerf + 14} tam={90} />
             <Etiqueta texto="+150 METROS" x={585} y={1230} aparece={tMetros - 4} hasta={tIng - 10} tam={44} />

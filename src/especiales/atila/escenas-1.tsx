@@ -397,7 +397,7 @@ const Prisco: React.FC<PE> = ({ escena }) => {
           </svg>
           <PlatoMadera x={560} y={SUELO - 160} e={0.9} luz={anillo} />
           <VasoMadera x={730} y={SUELO - 150} e={0.75} />
-          <HiloDorado puntos={React.useMemo(() => ovalo(560, SUELO - 166, 150, 52, 1.1, 200), [])} progreso={anillo} grosor={5} desde={Math.max(0, anillo - 0.85)} />
+          <HiloDorado puntos={ovalo(560, SUELO - 166, 150, 52, 1.1, 200)} progreso={anillo} grosor={5} desde={Math.max(0, anillo - 0.85)} />
         </Capa>
         {/* primer plano: Prisco (de perfil, mira a Atila) y poste desenfocado */}
         <Capa k={1.25}>

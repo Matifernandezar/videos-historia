@@ -291,7 +291,7 @@ const Italia: React.FC<PE> = ({ escena }) => {
                 </svg>
               );
             })}
-            <HiloDorado puntos={React.useMemo(() => [[160, 1400], [300, 1150], [460, 950], [520, 800]] as P[], [])} progreso={ent(f, tRef, tVen + 6)} grosor={5} />
+            <HiloDorado puntos={[[160, 1400], [300, 1150], [460, 950], [520, 800]] as P[]} progreso={ent(f, tRef, tVen + 6)} grosor={5} />
           </Camara>
           <Etiqueta texto="VENECIA" x={540} y={360} aparece={tVen - 2} hasta={tDet} tam={52} />
           <Etiqueta texto="SEGÚN LA TRADICIÓN" x={540} y={445} aparece={tVen + 6} hasta={tDet} tam={28} color={HP.pergamino} />
