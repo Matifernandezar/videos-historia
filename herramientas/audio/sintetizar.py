@@ -1,5 +1,5 @@
 """Música instrumental y efectos de sonido ORIGINALES, sintetizados desde cero (sin muestras de terceros).
-Uso:  python3 herramientas/audio/sintetizar.py <carpeta-recursos> [--duracion 110]
+Uso:  python3 herramientas/audio/sintetizar.py <carpeta-recursos> [--duracion 110] [--estilo epico --misterio <desde> <hasta>]
 Escribe <carpeta>/musica.wav y <carpeta>/sfx/*.wav. Todo el audio es propio del canal (libre de derechos).
 """
 import sys, os, wave, math
@@ -349,14 +349,154 @@ def musica(dur, calma=None):  # calma: segundo desde el que la música se vuelve
     d = int(0.011 * SR); der = np.concatenate([np.zeros(d), mezcla[:-d]])
     return np.stack([mezcla, der * 0.96], axis=1)
 
+# ---------------- canal de historia: efectos de época ----------------
+def lpf(x, fc):  # paso bajo suave por FFT (rápido para señales largas)
+    X = np.fft.rfft(x); fr = np.fft.rfftfreq(len(x), 1 / SR)
+    return np.fft.irfft(X / np.sqrt(1 + (fr / fc) ** 4), len(x))
+
+def bpf(x, f0, ancho):  # pasa banda suave por FFT
+    X = np.fft.rfft(x); fr = np.fft.rfftfreq(len(x), 1 / SR)
+    return np.fft.irfft(X * np.exp(-((fr - f0) / ancho) ** 2), len(x))
+
+def sfx_galope():  # galope de caballería: tres golpes por zancada (ta-ka-tum), lejano
+    dur = 3.2; n = int(SR * dur); x = np.zeros(n); t = 0.05; k = 0
+    while t < dur - 0.3:
+        for j, (dt, a) in enumerate(((0.0, 0.7), (0.09, 0.55), (0.2, 1.0))):
+            s = int((t + dt + rng.normal(0, 0.006)) * SR); m = int(0.16 * SR); tt = np.arange(m) / SR
+            g = (np.sin(2 * np.pi * (90 + 20 * j) * tt) * 0.8 + lpf(ruido(0.16), 900) * 0.7) * np.exp(-tt / 0.035) * a
+            fin = min(n, s + m); x[s:fin] += g[: fin - s]
+        t += 0.44 + rng.normal(0, 0.01); k += 1
+    x *= np.minimum(1, np.arange(n) / SR / 0.6) * np.minimum(1, (dur - np.arange(n) / SR) / 0.8)
+    return reverb(lpf(x, 1400), 0.35)
+
+def sfx_monedas():  # tintineo pesado de monedas de oro (sólidos) que caen
+    dur = 2.0; n = int(SR * dur); x = np.zeros(n)
+    for k in range(34):
+        s = int(abs(rng.normal(0.35, 0.3)) * SR); s = min(s, n - 1); m = int(0.35 * SR); tt = np.arange(m) / SR
+        base = rng.uniform(2600, 4200)
+        g = sum(np.sin(2 * np.pi * base * r * tt + rng.uniform(0, 6)) * w for r, w in ((1, 0.6), (1.48, 0.35), (2.21, 0.22), (2.93, 0.12)))
+        g = g * np.exp(-tt / rng.uniform(0.05, 0.12)) * rng.uniform(0.3, 1.0)
+        g[: int(0.003 * SR)] += lpf(ruido(0.003), 6000)[: int(0.003 * SR)] * 0.5
+        fin = min(n, s + m); x[s:fin] += g[: fin - s]
+    return reverb(x, 0.2)
+
+def sfx_cuerda():  # cuerda del arco que se tensa: crujido de madera y cuero
+    dur = 1.1; n = int(SR * dur); t = np.arange(n) / SR
+    grano = (rng.random(n) < (0.004 + 0.02 * t / dur)).astype(float) * rng.uniform(0.3, 1, n)
+    cr = bpf(np.convolve(grano, np.exp(-np.arange(200) / 30.0), "same"), 900 + 500 * 0.5, 500)
+    tono = np.sin(2 * np.pi * (70 + 40 * t / dur) * t) * 0.15
+    return (cr + tono) * np.minimum(1, t / 0.1) * np.minimum(1, (dur - t) / 0.1)
+
+def sfx_flecha():  # chasquido de la cuerda y silbido agudo de la flecha (con Doppler)
+    dur = 1.0; n = int(SR * dur); t = np.arange(n) / SR
+    pl = np.sin(2 * np.pi * 120 * t) * np.exp(-t / 0.05) + lpf(ruido(dur), 2500) * np.exp(-t / 0.01) * 0.6
+    sil = np.zeros(n)
+    for i, fc in enumerate(np.linspace(3600, 1700, 8)):
+        a, b = int(i / 8 * 0.8 * n), int((i + 1) / 8 * 0.8 * n) + 1
+        seg = bpf(ruido((b - a) / SR + 0.001)[: b - a], fc, 300)
+        sil[a:b] += seg
+    env_s = np.sin(np.pi * np.clip(t / 0.8, 0, 1)) ** 1.5
+    return pl * 0.8 + sil * env_s * 1.2
+
+def sfx_metal():  # impacto de punta contra coraza metálica
+    dur = 1.0; n = int(SR * dur); t = np.arange(n) / SR
+    x = sum(np.sin(2 * np.pi * f * t) * w * np.exp(-t / d) for f, w, d in ((523, 0.5, 0.35), (1311, 0.4, 0.22), (2270, 0.3, 0.15), (3417, 0.2, 0.09)))
+    x += lpf(ruido(dur), 5000) * np.exp(-t / 0.008) * 0.9
+    return reverb(x, 0.25)
+
+def flauta(f, dur, vib=5.0):  # viento rústico de la estepa: tono suave + soplo
+    n = int(SR * dur); t = np.arange(n) / SR
+    v = 1 + 0.006 * np.sin(2 * np.pi * vib * t) * np.minimum(1, t / 0.4)
+    fase = 2 * np.pi * np.cumsum(f * v) / SR
+    x = np.sin(fase) * 0.8 + np.sin(2 * fase) * 0.18 + np.sin(3 * fase) * 0.06
+    soplo = bpf(ruido(dur), f * 1.5, f * 0.6) * 0.25
+    a = np.minimum(1, t / 0.12) * np.minimum(1, (dur - t) / 0.25)
+    return (x + soplo) * a
+
+def cuerdas_graves(fs, dur, trem=0.0):  # cuerdas graves en tensión (aditiva, filtrada)
+    n = int(SR * dur); t = np.arange(n) / SR; x = np.zeros(n)
+    for f in fs:
+        for det in (-4, 0, 5):
+            ff = f * (1 + det / 1200)
+            for k in range(1, 7):
+                x += np.sin(2 * np.pi * ff * k * t + rng.uniform(0, 6)) / (k ** 1.3)
+    x = lpf(x / (len(fs) * 3), 700)
+    a = np.minimum(1, t / 1.2) * np.minimum(1, (dur - t) / 1.0)
+    if trem:
+        a = a * (1 - trem + trem * (0.5 + 0.5 * np.sin(2 * np.pi * 6.5 * t)))
+    return x * a
+
+def tambor_grave(a=1.0):
+    m = int(0.9 * SR); tt = np.arange(m) / SR
+    f = 46 + 40 * np.exp(-tt / 0.05)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt / 0.32) + lpf(ruido(0.9), 300) * np.exp(-tt / 0.04) * 0.5
+    return x * a
+
+def musica_epica(dur, misterio=None):  # percusión profunda, cuerdas graves y vientos de estepa; tramo misterioso
+    n = int(SR * dur); m = np.zeros(n); t_all = np.arange(n) / SR
+    beat = 60 / 92.0; compas = 4 * beat
+    F = lambda nota, oct: 440 * 2 ** ((nota - 9) / 12 + (oct - 4))  # nota: 0=C … 11=B
+    acordes = [(2, 5, 9), (10, 2, 5), (7, 10, 2), (9, 1, 4)]  # Dm Bb Gm A
+    def en_misterio(s):
+        return misterio is not None and misterio[0] <= s < misterio[1]
+    t0 = 0.0; k = 0
+    while t0 < dur:
+        largo = 2 * compas
+        ac = acordes[k % 4] if not en_misterio(t0) else (2, 9, 3)  # Dm con Eb (frigio) en el misterio
+        fs = [F(ac[0], 2), F(ac[0], 3), F(ac[1], 3), F(ac[2], 3)]
+        c = cuerdas_graves(fs, largo + 1.2, trem=0.35 if k % 4 == 3 else 0.12) * (0.5 if en_misterio(t0) else 0.8)
+        i = int(t0 * SR); fin = min(n, i + len(c)); m[i:fin] += c[: fin - i]
+        # percusión
+        if not en_misterio(t0) and t0 < dur - 8:
+            for c_ in range(2):
+                base = t0 + c_ * compas
+                for (b, a) in ((0, 1.0), (1.5, 0.55), (2, 0.85), (3, 0.4), (3.33, 0.45), (3.66, 0.6)):
+                    s = int((base + b * beat) * SR)
+                    if s < n:
+                        g = tambor_grave(a * (0.75 if t0 > 4 else 1.0)); fin = min(n, s + len(g)); m[s:fin] += g[: fin - s] * 0.55
+        elif en_misterio(t0):
+            for c_ in range(2):
+                s = int((t0 + c_ * compas) * SR)
+                if s < n:
+                    g = tambor_grave(0.35); fin = min(n, s + len(g)); m[s:fin] += g[: fin - s] * 0.5
+        # viento de la estepa: frase cada 4 compases
+        if k % 2 == 1:
+            frase = [(9, 5, 1.0), (7, 5, 0.6), (5, 5, 0.6), (2, 5, 1.4)] if (k // 2) % 2 == 0 else [(2, 5, 0.6), (5, 5, 0.6), (7, 5, 0.9), (9, 5, 0.5), (7, 5, 1.3)]
+            if en_misterio(t0):
+                frase = [(2, 6, 1.6), (3, 6, 2.2)]
+            s_t = t0 + 0.3
+            for nota, octv, d in frase:
+                fl = flauta(F(nota, octv), d * 1.1) * (0.16 if en_misterio(t0) else 0.22)
+                s = int(s_t * SR)
+                if s < n:
+                    fin = min(n, s + len(fl)); m[s:fin] += fl[: fin - s]
+                s_t += d
+        t0 += largo; k += 1
+    if misterio is not None:  # brillo agudo y agua lejana en el tramo misterioso
+        a, b = misterio
+        msk = np.clip((t_all - a) / 2, 0, 1) * np.clip((b - t_all) / 2, 0, 1)
+        brillo = (np.sin(2 * np.pi * F(2, 6) * t_all) + 0.6 * np.sin(2 * np.pi * F(9, 6) * t_all)) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.2 * t_all)) * 0.05
+        m += brillo * msk
+    m = reverb(m, 0.3)
+    m *= np.minimum(1, t_all / 2.5) * np.minimum(1, (dur - t_all) / 5)
+    d = int(0.011 * SR); der = np.concatenate([np.zeros(d), m[:-d]])
+    return np.stack([m, der * 0.96], axis=1)
+
 if __name__ == "__main__":
     carpeta = sys.argv[1]
     dur = float(sys.argv[sys.argv.index("--duracion") + 1]) if "--duracion" in sys.argv else 110.0
     os.makedirs(os.path.join(carpeta, "sfx"), exist_ok=True)
     efectos = {"paso": sfx_paso, "pagina": sfx_pagina, "sierra": sfx_sierra, "madera": sfx_madera, "cincel": sfx_cincel,
-               "marca": sfx_marca, "tabla": sfx_tabla, "piedra": sfx_piedra, "whoosh": sfx_whoosh, "brillo": sfx_brillo, "tela": sfx_tela, "coro": sfx_coro, "canon": sfx_canon, "mar": sfx_mar, "remo": sfx_remo, "cuenta": sfx_cuenta, "disparo": sfx_disparo, "monitor": sfx_monitor, "multitud": sfx_multitud, "viento": sfx_viento, "fuego": sfx_fuego, "apagar": sfx_apagar, "tension": sfx_tension, "tambor": sfx_tambor, "semillas": sfx_semillas, "grillos": sfx_grillos, "campanilla": sfx_campanilla, "banco": sfx_banco, "apagon": sfx_apagon, "expansion": sfx_expansion, "lluvia": sfx_lluvia, "aplauso": sfx_aplauso, "trueno": sfx_trueno, "trompeta": sfx_trompeta, "agua": sfx_agua, "llama": sfx_llama, "gallo": sfx_gallo}
+               "marca": sfx_marca, "tabla": sfx_tabla, "piedra": sfx_piedra, "whoosh": sfx_whoosh, "brillo": sfx_brillo, "tela": sfx_tela, "coro": sfx_coro, "canon": sfx_canon, "mar": sfx_mar, "remo": sfx_remo, "cuenta": sfx_cuenta, "disparo": sfx_disparo, "monitor": sfx_monitor, "multitud": sfx_multitud, "viento": sfx_viento, "fuego": sfx_fuego, "apagar": sfx_apagar, "tension": sfx_tension, "tambor": sfx_tambor, "semillas": sfx_semillas, "grillos": sfx_grillos, "campanilla": sfx_campanilla, "banco": sfx_banco, "apagon": sfx_apagon, "expansion": sfx_expansion, "lluvia": sfx_lluvia, "aplauso": sfx_aplauso, "trueno": sfx_trueno, "trompeta": sfx_trompeta, "agua": sfx_agua, "llama": sfx_llama, "gallo": sfx_gallo,
+               "galope": sfx_galope, "monedas": sfx_monedas, "cuerda": sfx_cuerda, "flecha": sfx_flecha, "metal": sfx_metal}
     for nombre, fn in efectos.items():
         guardar(os.path.join(carpeta, "sfx", nombre + ".wav"), fn())
     calma = float(sys.argv[sys.argv.index("--calma-desde") + 1]) if "--calma-desde" in sys.argv else None
-    guardar(os.path.join(carpeta, "musica.wav"), musica(dur, calma))
+    if "--estilo" in sys.argv and sys.argv[sys.argv.index("--estilo") + 1] == "epico":
+        mis = None
+        if "--misterio" in sys.argv:
+            i = sys.argv.index("--misterio"); mis = (float(sys.argv[i + 1]), float(sys.argv[i + 2]))
+        guardar(os.path.join(carpeta, "musica.wav"), musica_epica(dur, mis))
+    else:
+        guardar(os.path.join(carpeta, "musica.wav"), musica(dur, calma))
     print("ok:", ", ".join(efectos), "+ musica.wav", f"({dur:.0f} s)")

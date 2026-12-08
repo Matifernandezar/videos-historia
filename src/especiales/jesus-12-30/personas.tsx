@@ -48,7 +48,15 @@ export type Quien =
   | "fiel4" // mujer joven, ropa actual (lectora)
   | "fiel5" // hombre mayor con anteojos, ropa actual
   | "fiel6" // joven, ropa actual
-  | "padre"; // padre del hijo pródigo: anciano, manto bordó
+  | "padre" // padre del hijo pródigo: anciano, manto bordó
+  // ---- época: hunos y romanos del siglo V (canal de historia) ----
+  | "atila" // rey huno: caftán simple de cuero/fieltro, pantalón, gorro de fieltro con piel, sin adornos (Prisco)
+  | "general" // noble huno con adornos de oro: caftán rojo bronce, faja dorada, gorro con piel
+  | "general2" // segundo noble huno (otros tonos)
+  | "jinete" // guerrero huno: caftán de cuero, gorro de fieltro
+  | "prisco" // diplomático e historiador bizantino: túnica larga clara y clámide azul
+  | "leon" // obispo de Roma hacia 452: túnica blanca y casulla (paenula) ocre, sin atuendo papal moderno
+  | "teodosio"; // emperador de Oriente: túnica y manto púrpura, diadema de perlas
 
 // hombro: 0 = cuelga; positivo = se abre hacia AFUERA y arriba (90 = horizontal, 180 = arriba).
 // codo: positivo = el antebrazo sigue girando en el mismo sentido (hacia arriba/afuera);
@@ -105,6 +113,8 @@ type Paleta = {
   solideo?: string;
   yelmo?: string; // casco cónico (asirios)
   diadema?: string; // aro real dorado sobre el tocado (reyes)
+  gorro?: string; // gorro de fieltro con borde de piel (nómadas de la estepa)
+  perlas?: string; // diadema imperial de perlas (emperadores tardorromanos)
 };
 
 const PALETAS: Record<Quien, Paleta> = {
@@ -150,6 +160,13 @@ const PALETAS: Record<Quien, Paleta> = {
   fiel4: { piel: "#D2A07C", pielSombra: "#B0805E", pelo: "#5A3A26", tunica: "#B5653F", tunicaSombra: "#93502F", pantalon: "#3A3550", peloLargo: true, barba: "ninguna" },
   fiel5: { piel: "#CFA283", pielSombra: "#AD8263", pelo: "#B8B2A8", tunica: "#6E5A7A", tunicaSombra: "#574662", pantalon: "#3E3A36", anteojos: true, barba: "corta", canas: 0.8 },
   fiel6: { piel: "#A87452", pielSombra: "#875638", pelo: "#1E140E", tunica: "#C9A24A", tunicaSombra: "#A68235", pantalon: "#2E3A55", barba: "ninguna" },
+  atila: { piel: "#B4825E", pielSombra: "#92623F", pelo: "#1E1712", tunica: "#7A5A3C", tunicaSombra: "#5E442C", pantalon: "#3E3024", faja: "#2E2218", gorro: "#5A4030", barba: "corta", canas: 0.35 },
+  general: { piel: "#BC8A66", pielSombra: "#9A6A48", pelo: "#24170F", tunica: "#8F241E", tunicaSombra: "#6E1A16", pantalon: "#3A2C22", faja: "#D4AF37", gorro: "#6E4F32", barba: "corta" },
+  general2: { piel: "#A87452", pielSombra: "#875638", pelo: "#1E140E", tunica: "#3E5A50", tunicaSombra: "#2E453C", pantalon: "#33281E", faja: "#D4AF37", gorro: "#4A3A2C", barba: "larga", canas: 0 },
+  jinete: { piel: "#B07B57", pielSombra: "#8F5E3E", pelo: "#1E140E", tunica: "#8A6A48", tunicaSombra: "#6A5036", pantalon: "#3A2E24", faja: "#2E2218", gorro: "#6E4F32", barba: "corta" },
+  prisco: { piel: "#C9977A", pielSombra: "#A7775A", pelo: "#3A2A1E", tunica: "#E8DCC4", tunicaSombra: "#C9BA9C", manto: "#3E5A86", mantoSombra: "#2E4468", faja: "#D4AF37", barba: "corta", canas: 0.2 },
+  leon: { piel: "#C99A7A", pielSombra: "#A87A5A", pelo: "#8C8478", tunica: "#F2EEE4", tunicaSombra: "#D6CFBF", manto: "#A8823E", mantoSombra: "#86672E", faja: "#EDE7DA", barba: "corta", canas: 0.6 },
+  teodosio: { piel: "#D2A383", pielSombra: "#B08463", pelo: "#3A2A1E", tunica: "#E8DCC4", tunicaSombra: "#C9BA9C", manto: "#5A2E5E", mantoSombra: "#44224A", faja: "#D4AF37", perlas: "#F4EFE4", barba: "ninguna" },
   sacerdote: { piel: "#C08A63", pielSombra: "#9E6B48", pelo: "#6E6A64", tunica: "#F2EEE4", tunicaSombra: "#D6CFBF", casulla: "#4F7A4A", barba: "ninguna" },
 };
 
@@ -555,6 +572,22 @@ export const Persona: React.FC<PropsPersona> = (p) => {
                 <rect x={-112} y={114} width={224} height={18} rx={8} fill={mezclar(c.yelmo, "#000000", 0.3)} />
               </g>
             ) : null}
+            {c.gorro ? (
+              <g>
+                <path d="M -100 124 Q -96 40 -40 6 Q 0 -18 40 6 Q 96 40 100 124 Z" fill={c.gorro} stroke={oscurecer(c.gorro, 0.4)} strokeWidth={3} strokeLinejoin="round" />
+                <path d="M 0 -6 Q 60 20 84 110 L 100 124 L 30 118 Q 40 50 0 -6 Z" fill={oscurecer(c.gorro, 0.14)} />
+                <path d="M -60 70 Q -50 34 -20 16" stroke="#FFFFFF" strokeWidth={6} fill="none" opacity={0.18} strokeLinecap="round" />
+                <path d={`M -122 132 ${Array.from({ length: 12 }, (_, i) => `Q ${-112 + i * 20} ${i % 2 ? 96 : 104} ${-102 + i * 20} ${i % 2 ? 108 : 100}`).join(" ")} L 124 132 Q 0 150 -122 132 Z`} fill={aclarar(c.gorro, 0.28)} stroke={oscurecer(c.gorro, 0.3)} strokeWidth={3} strokeLinejoin="round" />
+                <path d="M -104 120 Q 0 108 104 120" stroke={oscurecer(c.gorro, 0.2)} strokeWidth={4} fill="none" opacity={0.6} strokeDasharray="6 10" />
+              </g>
+            ) : null}
+            {c.perlas ? (
+              <g>
+                <rect x={-108} y={96} width={216} height={18} rx={8} fill="#C9A24A" stroke="#8A6A2A" strokeWidth={3} />
+                {Array.from({ length: 11 }, (_, i) => <circle key={i} cx={-95 + i * 19} cy={105} r={7} fill={c.perlas} stroke="#B8AE98" strokeWidth={2} />)}
+                <rect x={-14} y={82} width={28} height={28} rx={5} fill="#7A2A5A" stroke="#C9A24A" strokeWidth={4} />
+              </g>
+            ) : null}
             {c.diadema && c.turbante ? (
               <g>
                 <rect x={-106} y={92} width={212} height={20} rx={8} fill={c.diadema} stroke={mezclar(c.diadema, "#000000", 0.25)} strokeWidth={3} />
@@ -564,7 +597,7 @@ export const Persona: React.FC<PropsPersona> = (p) => {
                 <circle cx={0} cy={102} r={6} fill="#B0281E" />
               </g>
             ) : null}
-            {!esJesus && !c.turbante && !c.velo && !c.casco && !c.yelmo && !c.rebelde ? (
+            {!esJesus && !c.turbante && !c.velo && !c.casco && !c.yelmo && !c.gorro && !c.rebelde ? (
               <g>
                 <path d="M -102 140 Q -110 40 -20 34 Q 104 30 102 140 Q 90 90 50 80 Q 0 92 -50 80 Q -90 96 -102 140 Z" fill={c.pelo} stroke={bordePelo} strokeWidth={3} strokeLinejoin="round" />
                 <path d="M -74 64 Q -36 44 14 46" stroke={aclarar(c.pelo, 0.22)} strokeWidth={7} fill="none" strokeLinecap="round" opacity={0.65} />
