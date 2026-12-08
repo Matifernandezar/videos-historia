@@ -52,11 +52,12 @@ Viene del canal bíblico; en `guia-produccion/visual.md` está qué sirve para h
 - Nunca leer ni mostrar la clave de ElevenLabs. No publicar nada automáticamente.
 
 ## Videos hechos
-Ninguno todavía (carpeta `producciones/`). Cada carpeta tendrá su `entrega.json` (etiqueta del release).
-**Pendientes**: nombre y lema del canal, usuario/handle, insignia propia (`src/componentes/Insignia.tsx`), paleta definitiva (`src/marca/tema.ts`), personajes de época y piezas de mapa/línea de tiempo (`visual.md`), elegir si la voz heredada se queda.
+- `2026-12-08-constantino` — Constantino I (vertical, 5:49). Dejó piezas reutilizables en `src/especiales/historia/`: `piezas.tsx` (paleta `HIS`, `HiloDorado`, `Placa`, `TituloGrande`, `Etiqueta`, `Particulas`, `Muralla`, `Soldado`, `Jinete`, `Estandarte`, `Rollo`, `Sello`, `Solido`, `CabezaColosal`, `LineaDeTiempo`, `CierreMarca`), `mapa.tsx` (`MapaRomano` con zonas, ríos y `PuntoCiudad`) y `geo-mediterraneo.ts` (Natural Earth). Personajes romanos en `personas.tsx` (constantino, licinio, helena, crispo, legionario, obispos). `scripts/cuadros.mjs` saca cuadros de QA con un solo empaquetado.
+Cada carpeta tiene su `entrega.json` (etiqueta del release).
+**Pendientes**: usuario/handle, insignia propia (`src/componentes/Insignia.tsx`), paleta definitiva (`src/marca/tema.ts`; subtítulos ya en blanco + dorado #D4AF37).
 
 ## Configuración del canal (fuente de verdad: `config/canal.json`)
-- **Nombre**: sin definir (`(por definir)`). Usuario/handle: sin definir (no inventar usuarios ni enlaces).
+- **Nombre**: «El pasado del pasado» · lema «El hilo de la historia». Usuario/handle: sin definir (no inventar usuarios ni enlaces).
 - **Tema**: historia general desde el año 1000 hasta hoy, mirada mundial, con foco en Argentina y Latinoamérica. Un tema anterior al 1000 solo como antecedente, salvo pedido explícito.
 - **Público**: hispanohablante general interesado en historia; sin postura partidaria ni religiosa.
 - **Idioma**: español natural para Argentina y Latinoamérica, voseo suave, sin modismos muy locales.
