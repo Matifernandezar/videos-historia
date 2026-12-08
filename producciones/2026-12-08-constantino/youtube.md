@@ -2,7 +2,8 @@
 
 > Borrador para subir a mano. No se publica automáticamente.
 
-## Título (3 opciones del prompt)
+## Título
+Opciones del prompt (la 1 es la principal):
 1. Constantino: el emperador que legalizó el cristianismo (y ejecutó a su propia familia)
 2. La visión en el cielo que cambió la historia de Roma para siempre
 3. Por qué el primer emperador cristiano esperó hasta su lecho de muerte para bautizarse
