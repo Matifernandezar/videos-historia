@@ -1,7 +1,10 @@
 import React, { useMemo } from "react";
 import type { Caption } from "@remotion/captions";
 import { AbsoluteFill, Sequence, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { COLOR } from "../marca/tema";
+
+// Colores del canal para subtítulos (definidos con el video de Constantino): blanco puro y dorado #D4AF37.
+const SUB_TEXTO = "#FFFFFF";
+const SUB_DESTACADO = "#D4AF37";
 import { FUENTE_TEXTO } from "../marca/fuentes";
 
 export type PaginaSubtitulo = {
@@ -94,7 +97,7 @@ const Pagina: React.FC<{ pagina: PaginaSubtitulo; tamano: number; anchoMax: numb
             key={i}
             style={{
               // Con lista de palabras clave: solo esas van en color; la activa se marca con escala.
-              color: destacar ? (marcada ? COLOR.lima : COLOR.tinta) : activa ? COLOR.lima : COLOR.tinta,
+              color: destacar ? (marcada ? SUB_DESTACADO : SUB_TEXTO) : activa ? SUB_DESTACADO : SUB_TEXTO,
               opacity: dicha ? 1 : 0.92,
               WebkitTextStroke: `${tamano * 0.16}px rgba(6,10,20,0.92)`,
               paintOrder: "stroke fill",
