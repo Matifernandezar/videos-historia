@@ -1,0 +1,113 @@
+{
+  "id": "2026-12-11-financiamiento-bcra",
+  "formato": "short",
+  "mostrarSubtitulos": true,
+  "mostrarGuias": false,
+  "destacarSubtitulos": [
+    "Banco",
+    "Central",
+    "Eco",
+    "Go",
+    "dilema",
+    "deuda",
+    "externa",
+    "ley",
+    "pandemia",
+    "devolvió"
+  ],
+  "reemplazosSubtitulos": [
+    {
+      "de": "trescientos mil millones de dólares",
+      "a": "US$ 300.000 millones"
+    },
+    {
+      "de": "quince mil trescientos millones de dólares",
+      "a": "US$ 15.300 millones"
+    },
+    {
+      "de": "dos mil seis",
+      "a": "2006"
+    },
+    {
+      "de": "treinta y cinco mil ochocientos millones",
+      "a": "US$ 35.800 millones"
+    },
+    {
+      "de": "ciento cuatro mil novecientos millones",
+      "a": "US$ 104.900 millones"
+    },
+    {
+      "de": "veintisiete mil ochocientos treinta y tres",
+      "a": "27.833"
+    },
+    {
+      "de": "veintisiete mil ochocientos millones",
+      "a": "US$ 27.800 millones"
+    },
+    {
+      "de": "ciento dieciocho mil setecientos millones",
+      "a": "US$ 118.700 millones"
+    },
+    {
+      "de": "mil trescientos millones",
+      "a": "US$ 1.300 millones"
+    }
+  ],
+  "musica": {
+    "archivo": "musica.mp3",
+    "volumen": 0.12
+  },
+  "pausas": [
+    {
+      "enSeg": 95.4,
+      "duracionSeg": 4.6
+    }
+  ],
+  "escenas": [
+    {
+      "id": "gancho",
+      "tipo": "animada",
+      "componente": "bcra/gancho",
+      "narracion": "En veinte años, el Estado argentino recibió más de trescientos mil millones de dólares del Banco Central, y recién ayer una ley prohibió seguir haciéndolo."
+    },
+    {
+      "id": "mecanismos",
+      "tipo": "animada",
+      "componente": "bcra/mecanismos",
+      "narracion": "¿Cómo se llegó a esa cifra? Un relevamiento de la consultora Eco Go sobre datos oficiales del Central sumó tres mecanismos: emisión directa, transferencia de utilidades y letras intransferibles."
+    },
+    {
+      "id": "kirchner",
+      "tipo": "animada",
+      "componente": "bcra/kirchner",
+      "narracion": "En orden cronológico, Néstor Kirchner tomó quince mil trescientos millones de dólares, incluido el pago al Fondo Monetario en dos mil seis. Cristina Fernández recibió treinta y cinco mil ochocientos millones en su primer mandato y ciento cuatro mil novecientos millones en el segundo."
+    },
+    {
+      "id": "dilema",
+      "tipo": "animada",
+      "componente": "bcra/dilema",
+      "narracion": "Pero acá aparece el gran dilema económico: ¿qué pasa cuando un gobierno frena el uso del Central? Mauricio Macri tomó veintisiete mil ochocientos millones, aunque cubrió la mayor parte de su déficit con deuda externa y organismos internacionales."
+    },
+    {
+      "id": "pandemia",
+      "tipo": "animada",
+      "componente": "bcra/pandemia",
+      "narracion": "Después, Alberto Fernández recibió ciento dieciocho mil setecientos millones, en medio de la pandemia y sin acceso al crédito."
+    },
+    {
+      "id": "remate",
+      "tipo": "animada",
+      "componente": "bcra/remate",
+      "narracion": "Hasta que en la gestión de Javier Milei el flujo se dio vuelta: según Eco Go, el Tesoro devolvió mil trescientos millones en términos netos y se promulgó la ley veintisiete mil ochocientos treinta y tres, que prohíbe los adelantos transitorios, aunque los economistas siguen debatiendo sus límites y el costo de cada modelo."
+    },
+    {
+      "id": "cierre",
+      "tipo": "animada",
+      "componente": "bcra/cierre",
+      "narracion": "¿Qué te parece más riesgoso para la Argentina: financiarse con el Banco Central o tomar deuda afuera? Te leo en comentarios.",
+      "subtitulos": "ocultos",
+      "lema": "El hilo de la historia",
+      "desfaseInicioSeg": -0.3
+    }
+  ]
+}

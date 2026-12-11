@@ -8,19 +8,19 @@ export const MARCA = {
 };
 
 export const COLOR = {
-  // Fondos (azul profundo, canal Versículo Oculto)
-  fondo: "#0B1426",
+  // Fondos (paleta oficial de "El pasado del pasado": #0B132B, #F4ECD8, #D4AF37)
+  fondo: "#0B132B",
   fondoAlto: "#14223F",
   fondoMatiz: "#1B1A33",
   panel: "rgba(255,255,255,0.06)",
   panelFuerte: "rgba(10,18,32,0.78)",
   borde: "rgba(255,255,255,0.14)",
   // Texto
-  tinta: "#F7F1E3",
+  tinta: "#F4ECD8",
   tintaSuave: "#C9BFA8",
   tintaOscura: "#0A1220",
   // Acentos semánticos
-  lima: "#F2C14E", // dato clave / positivo (dorado cálido en Versículo Oculto)
+  lima: "#D4AF37", // dato clave / positivo (dorado cálido del canal)
   coral: "#FF5E5B", // mito / alerta
   ambar: "#E8A54B", // matiz / precaución
   celeste: "#4DD4EC", // diagrama / neutro
@@ -28,7 +28,7 @@ export const COLOR = {
   violeta: "#9B8AFB",
   pergamino: "#EAD9B5",
   pergaminoOscuro: "#C8AE7D",
-  dorado: "#F2C14E",
+  dorado: "#D4AF37",
 } as const;
 
 export type Acento = "lima" | "coral" | "ambar" | "celeste" | "turquesa" | "violeta";
