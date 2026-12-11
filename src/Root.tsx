@@ -22,6 +22,7 @@ import { PortadaPosturas } from "./especiales/posturas/Portada";
 import { PortadaManila } from "./especiales/manila/Portada";
 import { PortadaRegreso } from "./especiales/regreso/Portada";
 import { PortadaPedro } from "./especiales/pedro/Portada";
+import { PortadaEutanasia } from "./especiales/eutanasia/Portada";
 import { HojaV2 } from "./especiales/referencia/HojaV2";
 
 // VideoCanal recibe cada video con --props=producciones/<carpeta>/.build/props.json
@@ -41,6 +42,7 @@ export const RemotionRoot: React.FC = () => {
       />
       <Composition id="PruebaRender" component={PruebaRender} width={1080} height={1920} fps={30} durationInFrames={90} />
       <Folder name="Portadas">
+        <Composition id="Portada-2026-12-11-eutanasia-fisiologia" component={PortadaEutanasia} width={1080} height={1920} fps={30} durationInFrames={1} />
         <Composition id="Portada-san-pedro-boca-abajo" component={PortadaPedro} width={1080} height={1920} fps={30} durationInFrames={1} />
         <Composition id="Portada-regreso-de-jesus" component={PortadaRegreso} width={1080} height={1920} fps={30} durationInFrames={1} />
         <Composition id="Portada-misa-mas-grande-manila" component={PortadaManila} width={1080} height={1920} fps={30} durationInFrames={1} />

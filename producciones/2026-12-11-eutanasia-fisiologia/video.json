@@ -1,0 +1,83 @@
+{
+  "id": "2026-12-11-eutanasia-fisiologia",
+  "formato": "short",
+  "voz": {
+    "voiceId": "1WXz8v08ntDcSTeVXMN2",
+    "nombre": "Malena Tango - Storyteller"
+  },
+  "mostrarSubtitulos": true,
+  "mostrarGuias": false,
+  "maxPalabrasSubtitulo": 4,
+  "reemplazosSubtitulos": [
+    { "de": "tres mil quinientos", "a": "3.500" }
+  ],
+  "musica": {
+    "archivo": "musica.mp3",
+    "volumen": 0.1
+  },
+  "pausas": [{ "enSeg": 92.05, "duracionSeg": 2.3 }],
+  "escenas": [
+    {
+      "id": "gancho",
+      "tipo": "animada",
+      "componente": "eutanasia/gancho",
+      "narracion": "Casi todo el mundo cree que en la eutanasia médica te duermen y el corazón se apaga al instante… pero la realidad fisiológica es mucho más impactante: tu corazón puede seguir latiendo varios minutos después de que dejaste de respirar."
+    },
+    {
+      "id": "pregunta",
+      "tipo": "animada",
+      "componente": "eutanasia/pregunta",
+      "narracion": "¿Y entonces por qué la persona no siente asfixia ni pánico? Todo depende de una regla de oro en tres pasos donde el orden lo es todo."
+    },
+    {
+      "id": "paso1",
+      "tipo": "animada",
+      "componente": "eutanasia/paso1",
+      "narracion": "Primero, el equipo médico aplica un sedante para calmar la ansiedad y un anestésico local para evitar incluso el ardor en la vena que siente uno de cada diez pacientes."
+    },
+    {
+      "id": "paso2",
+      "tipo": "animada",
+      "componente": "eutanasia/paso2",
+      "narracion": "Recién ahí entra el segundo paso: un anestésico general, casi siempre propofol, que en uno o dos minutos desconecta la corteza cerebral."
+    },
+    {
+      "id": "test",
+      "tipo": "animada",
+      "componente": "eutanasia/test",
+      "narracion": "Pero atención: nadie avanza hasta comprobar que no hay respuesta verbal ni reflejo en las pestañas."
+    },
+    {
+      "id": "paso3",
+      "tipo": "animada",
+      "componente": "eutanasia/paso3",
+      "narracion": "Solo cuando el coma profundo está confirmado llega el tercer paso: un bloqueador neuromuscular que relaja todos los músculos, incluido el diafragma. Como el cerebro ya no percibe señales, la respiración se detiene sin ninguna sensación de ahogo."
+    },
+    {
+      "id": "corazon",
+      "tipo": "animada",
+      "componente": "eutanasia/corazon",
+      "narracion": "Y como ese fármaco no actúa sobre el músculo del corazón, el latido continúa unos minutos más hasta detenerse por falta de oxígeno."
+    },
+    {
+      "id": "dato",
+      "tipo": "animada",
+      "componente": "eutanasia/dato",
+      "narracion": "Según un estudio clínico sobre más de tres mil quinientos casos, todo el proceso dura una mediana de apenas nueve minutos."
+    },
+    {
+      "id": "encuesta",
+      "tipo": "animada",
+      "componente": "eutanasia/encuesta",
+      "narracion": "¿Sabías que el corazón sigue latiendo después de frenar la respiración? Comentá «no lo sabía» si te sorprendió, o «sí» si ya conocías el protocolo,"
+    },
+    {
+      "id": "cierre",
+      "tipo": "animada",
+      "componente": "eutanasia/cierre",
+      "narracion": "y seguinos en Plato Lógico.",
+      "subtitulos": "ocultos",
+      "desfaseInicioSeg": -0.2
+    }
+  ]
+}

@@ -16,7 +16,7 @@ const PAUSA_CORTE_MS = 550;
 const RETENCION_MS = 350;
 
 // Agrupa palabras en páginas cortas (1–2 líneas) y corta en puntuación o pausas.
-export const paginarSubtitulos = (subs: Caption[], maxCaracteres = MAX_CARACTERES): PaginaSubtitulo[] => {
+export const paginarSubtitulos = (subs: Caption[], maxCaracteres = MAX_CARACTERES, maxPalabras = MAX_PALABRAS): PaginaSubtitulo[] => {
   const paginas: PaginaSubtitulo[] = [];
   let actual: PaginaSubtitulo | null = null;
   let largo = 0;
@@ -25,7 +25,7 @@ export const paginarSubtitulos = (subs: Caption[], maxCaracteres = MAX_CARACTERE
     if (!texto) return;
     const previo = subs[i - 1];
     const pausa = previo ? c.startMs - previo.endMs : 0;
-    const lleno = actual && (largo + texto.length + 1 > maxCaracteres || actual.palabras.length >= MAX_PALABRAS);
+    const lleno = actual && (largo + texto.length + 1 > maxCaracteres || actual.palabras.length >= maxPalabras);
     if (!actual || lleno || pausa > PAUSA_CORTE_MS) {
       if (actual) paginas.push(actual);
       actual = { desdeMs: c.startMs, hastaMs: c.endMs, palabras: [] };
@@ -117,15 +117,17 @@ export const Subtitulos: React.FC<{
   tamano?: number;
   anchoMax?: number;
   destacar?: string[];
+  maxPalabras?: number; // palabras por página (5 por defecto)
 }> = ({
   subtitulos,
   centroY,
   tamano = 66,
   anchoMax = 880,
   destacar,
+  maxPalabras,
 }) => {
   const { fps } = useVideoConfig();
-  const paginas = useMemo(() => paginarSubtitulos(subtitulos), [subtitulos]);
+  const paginas = useMemo(() => paginarSubtitulos(subtitulos, MAX_CARACTERES, maxPalabras ?? MAX_PALABRAS), [subtitulos, maxPalabras]);
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
       {paginas.map((p, i) => {

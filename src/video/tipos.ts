@@ -121,5 +121,6 @@ export type VideoProps = {
   pausas?: { enSeg: number; duracionSeg: number }[];
   segmentosAudio?: { desdeSeg: number; hastaSeg: number; enSeg: number }[]; // lo arma construirProps
   musica?: { archivo: string; volumen?: number } | null; // pista instrumental en recursos/ (por debajo de la voz)
+  maxPalabrasSubtitulo?: number; // palabras por página de subtítulo (5 por defecto)
   destacarSubtitulos?: string[]; // palabras clave que se pintan en dorado en los subtítulos
 };

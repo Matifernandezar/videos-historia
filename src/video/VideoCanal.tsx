@@ -71,7 +71,7 @@ const Musica: React.FC<{ archivo: string; volumen: number }> = ({ archivo, volum
   );
 };
 
-export const VideoCanal: React.FC<VideoProps> = ({ escenas, sincronia, audio, mostrarSubtitulos = true, mostrarGuias = false, reemplazosSubtitulos, segmentosAudio, musica, destacarSubtitulos }) => {
+export const VideoCanal: React.FC<VideoProps> = ({ escenas, sincronia, audio, mostrarSubtitulos = true, mostrarGuias = false, reemplazosSubtitulos, segmentosAudio, musica, destacarSubtitulos, maxPalabrasSubtitulo }) => {
   const { fps } = useVideoConfig();
   const d = useDisposicion();
   const linea = useMemo(() => calcularLineaDeTiempo(escenas, sincronia, fps), [escenas, sincronia, fps]);
@@ -116,7 +116,7 @@ export const VideoCanal: React.FC<VideoProps> = ({ escenas, sincronia, audio, mo
           : null}
       {musica?.archivo ? <Musica archivo={musica.archivo} volumen={musica.volumen ?? 0.15} /> : null}
       {mostrarSubtitulos ? (
-        <Subtitulos subtitulos={subtitulosPantalla} centroY={ySubtitulo} tamano={d.tamSubtitulo} anchoMax={d.anchoSubtitulo} destacar={destacarSubtitulos} />
+        <Subtitulos subtitulos={subtitulosPantalla} centroY={ySubtitulo} tamano={d.tamSubtitulo} anchoMax={d.anchoSubtitulo} destacar={destacarSubtitulos} maxPalabras={maxPalabrasSubtitulo} />
       ) : null}
       {mostrarGuias ? <Guias /> : null}
     </AbsoluteFill>
