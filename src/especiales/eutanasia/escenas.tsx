@@ -212,7 +212,6 @@ const Pregunta: Esc = () => {
   const fAsf = useMomento("asfixia", 0.26);
   const fDep = useMomento("depende", 0.47);
   const fRegla = useMomento("regla", 0.57);
-  const fTres = useMomento("tres", 0.67);
   const fOrden = useMomento("orden", 0.84);
   const salH = lin(f, fPor, fPor + 10);
   const salM = lin(f, fDep, fDep + 16, 0, 1, Easing.in(Easing.cubic));
@@ -260,11 +259,11 @@ const Pregunta: Esc = () => {
           </div>
         </Sello>
       </div>
-      <Pastilla x={540} y={545} aparece={fRegla} color={C.amarillo} tam={38}>
+      <Pastilla x={540} y={545} aparece={fDep + 8} color={C.amarillo} tam={38}>
         ★ REGLA DE ORO
       </Pastilla>
       {PASOS.map((p, i) => {
-        const ap = fTres - 4 + i * 6;
+        const ap = fRegla - 2 + i * 6;
         return <FilaPaso key={i} i={i} y={630 + i * 178} aparece={ap} realce={f >= fOrden ? lin(f, fOrden + 6 + i * 8, fOrden + 12 + i * 8) * (1 - lin(f, fOrden + 16 + i * 8, fOrden + 26 + i * 8)) : 0} />;
       })}
       {f >= fOrden
@@ -283,7 +282,7 @@ const Pregunta: Esc = () => {
       <Sfx archivo="marca" en={fAsf - 8} volumen={0.3} />
       <Sfx archivo="whoosh" en={fDep} volumen={0.28} />
       {[0, 1, 2].map((i) => (
-        <Sfx key={i} archivo="cuenta" en={fTres - 4 + i * 6} volumen={0.22} />
+        <Sfx key={i} archivo="cuenta" en={fRegla - 2 + i * 6} volumen={0.22} />
       ))}
       <Sfx archivo="marca" en={fOrden} volumen={0.28} />
     </Escenario>
@@ -372,7 +371,7 @@ const Paso1: Esc = () => {
   return (
     <Escenario tinte={C.celeste}>
       <CabeceraPaso paso={1} titulo="CONFORT PREVIO" aparece={0} />
-      <Tarjeta y={520} aparece={fSed} color={C.celeste} icono={<IconoOnda tam={60} />} titulo="SEDANTE" sub="midazolam · calma la ansiedad">
+      <Tarjeta y={520} aparece={Math.max(4, fSed - 12)} color={C.celeste} icono={<IconoOnda tam={60} />} titulo="SEDANTE" sub="midazolam · calma la ansiedad">
         <div style={{ position: "absolute", left: 0, top: 10, fontFamily: FUENTE_TEXTO, fontWeight: 800, fontSize: 26, color: C.suave, letterSpacing: 3 }}>ANSIEDAD</div>
         <div style={{ position: "absolute", left: 190, right: 0, top: 0, height: 50, display: "flex", gap: 8 }}>
           {Array.from({ length: 12 }, (_, i) => {
@@ -893,7 +892,7 @@ const Boton: React.FC<{ y: number; aparece: number; toque: number; color: string
     <div
       style={{
         position: "absolute",
-        left: 100,
+        left: 170,
         top: y,
         width: 740,
         height: 124,
@@ -991,7 +990,7 @@ const Encuesta: Esc = () => {
       </Panel>
       <Boton y={760} aparece={fCom} toque={fNo} color={C.coral} icono={<IconoSorpresa tam={84} />} texto="NO LO SABÍA" />
       <Boton y={914} aparece={fCom + 5} toque={fSi} color={C.celeste} icono={<CerebroIcono tam={88} />} texto="YA LO SABÍA" />
-      <Dedo f={f} toques={[{ en: fNo, x: 690, y: 822 }, { en: fSi, x: 690, y: 976 }]} />
+      <Dedo f={f} toques={[{ en: fNo, x: 760, y: 822 }, { en: fSi, x: 760, y: 976 }]} />
       <Pastilla x={540} y={1120} aparece={fCon} color={C.lima} tam={36}>
         <IconoHabla tam={40} color={C.lima} /> Comentá con respeto ↓
       </Pastilla>

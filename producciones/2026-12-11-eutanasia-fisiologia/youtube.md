@@ -1,6 +1,7 @@
 # YouTube / Reels / TikTok — Plato Lógico
 
-## Título (elegido: opción 1 del prompt)
+## Título
+(Elegido: opción 1 del prompt.)
 Por qué el CORAZÓN sigue latiendo después de frenar la respiración en la eutanasia médica 🫀🔬
 
 Alternativas:
