@@ -52,16 +52,19 @@ Viene del canal bíblico; en `guia-produccion/visual.md` está qué sirve para h
 - Nunca leer ni mostrar la clave de ElevenLabs. No publicar nada automáticamente.
 
 ## Videos hechos
-Ninguno todavía (carpeta `producciones/`). Cada carpeta tendrá su `entrega.json` (etiqueta del release).
-**Pendientes**: nombre y lema del canal, usuario/handle, insignia propia (`src/componentes/Insignia.tsx`), paleta definitiva (`src/marca/tema.ts`), personajes de época y piezas de mapa/línea de tiempo (`visual.md`), elegir si la voz heredada se queda.
+- `2026-12-11-financiamiento-bcra` (Short, ≈ 1:41): US$ 300.000 M del BCRA al Tesoro 2003–2026 y Ley 27.833. Escenas en `src/especiales/bcra/`.
+Cada carpeta tiene su `entrega.json` (etiqueta del release).
+**Canal**: "El pasado del pasado", lema "El hilo de la historia"; paleta oficial #0B132B / #F4ECD8 / #D4AF37 (`src/marca/tema.ts`, `HIST` en `src/especiales/historia/piezas.tsx`). Cierre de marca reutilizable: `CierreCanal` (hilo dorado + libro + nombre y lema); también `EdificioNeoclasico`, `Globo`, `FlujoMonedas`, `Sello`, `Placa`, `miles`.
+**Voz**: la "Anciano sabio rioplatense" está en la cuenta con el ID `GCfwLYp7VmqZbCOKcTDE` (el viejo `tn2nOWiFCLYGJQsW3uvR` da 404).
+**Pendientes**: usuario/handle, insignia propia (`src/componentes/Insignia.tsx`), personajes de época y piezas de mapa (`visual.md`). Los medios argentinos (eleconomista.com.ar, chequeado.com, clarin.com, lanacion.com.ar, eldiarioar.com) no están permitidos en la red del entorno.
 
 ## Configuración del canal (fuente de verdad: `config/canal.json`)
-- **Nombre**: sin definir (`(por definir)`). Usuario/handle: sin definir (no inventar usuarios ni enlaces).
+- **Nombre**: El pasado del pasado · lema: El hilo de la historia. Usuario/handle: sin definir (no inventar usuarios ni enlaces).
 - **Tema**: historia general desde el año 1000 hasta hoy, mirada mundial, con foco en Argentina y Latinoamérica. Un tema anterior al 1000 solo como antecedente, salvo pedido explícito.
 - **Público**: hispanohablante general interesado en historia; sin postura partidaria ni religiosa.
 - **Idioma**: español natural para Argentina y Latinoamérica, voseo suave, sin modismos muy locales.
 - **Formato por defecto**: vertical 1080×1920, 30 fps, voz en off con subtítulos palabra por palabra (`formato: "short"` en `video.json`). Horizontal 1920×1080 con `formato: "largo"` si el prompt lo pide. **Ninguno de los dos tiene tope de duración.**
-- **Voz**: **"Anciano sabio rioplatense (Versículo Oculto)"** (`tn2nOWiFCLYGJQsW3uvR`), heredada del canal bíblico: barítono cálido, narrador pausado. Fija salvo que el usuario pida otra. Otras opciones en `voz.candidatas`.
+- **Voz**: **"Anciano sabio rioplatense (Versículo Oculto)"** (`GCfwLYp7VmqZbCOKcTDE`), heredada del canal bíblico: barítono cálido, narrador pausado. Fija salvo que el usuario pida otra. Otras opciones en `voz.candidatas`.
 - **Modelo de voz**: `eleven_v4` (si la API lo rechaza con tiempos, usa `eleven_multilingual_v2`).
 - **Render**: H.264, CRF 18, preset veryfast, JPEG 95.
 - **Cierre**: la voz invita a **comentar y seguir** el canal (si el nombre está definido, decirlo; si no, "seguinos" a secas), sin inventar usuarios ni enlaces. El cierre visual dura 4–6 s; si la frase es más larga, usar `desfaseInicioSeg` en la escena de cierre.

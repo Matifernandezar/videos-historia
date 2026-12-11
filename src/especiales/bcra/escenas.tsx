@@ -417,7 +417,7 @@ const Kirchner: React.FC<PropsEscena> = () => {
         <Capa k={1}>
           <Grafico alt={[a0, a1, a2, 0, 0, 0]} resalta={resalta} />
           {nota > 0 ? (
-            <div style={{ position: "absolute", left: BX(0) - 95, top: 850, width: 190, padding: "8px 6px", borderRadius: 12, background: HIST.pergamino, border: `3px solid ${HIST.dorado}`, textAlign: "center", fontFamily: FUENTE_TEXTO, fontWeight: 700, fontSize: 22, lineHeight: 1.2, color: HIST.tinta, opacity: nota, transform: `translateY(${(1 - nota) * 18}px)`, boxShadow: "0 10px 24px rgba(0,0,0,0.45)" }}>
+            <div style={{ position: "absolute", left: BX(0) - 95, top: 812, width: 190, padding: "8px 6px", borderRadius: 12, background: HIST.pergamino, border: `3px solid ${HIST.dorado}`, textAlign: "center", fontFamily: FUENTE_TEXTO, fontWeight: 700, fontSize: 22, lineHeight: 1.2, color: HIST.tinta, opacity: nota, transform: `translateY(${(1 - nota) * 18}px)`, boxShadow: "0 10px 24px rgba(0,0,0,0.45)" }}>
               incluye el pago
               <br />
               al FMI (2006)
@@ -588,7 +588,7 @@ const Remate: React.FC<PropsEscena> = () => {
   const tCoins = f < fVuelta ? f * 1.3 : fVuelta * 1.3 - (f - fVuelta) * 1.3;
   const giroFlecha = lerp(f, fVuelta - 4, fVuelta + 14, 0, 180, SUAVE);
   const flujoOp = lerp(f, 0, 10, 0, 1) * (1 - lerp(f, fPromulgo - 4, fPromulgo + 10, 0, 1));
-  const velo = lerp(f, fPromulgo, fPromulgo + 18, 0, 0.62);
+  const velo = lerp(f, fPromulgo, fPromulgo + 18, 0, 0.62) + lerp(f, fEcon - 4, fEcon + 14, 0, 0.3);
   const placa = lerp(f, fPromulgo + 2, fPromulgo + 20, 0, 1, SALE);
   const sube = lerp(f, fEcon - 4, fEcon + 18, 0, 1, SUAVE);
   const linea = lerp(f, fAdel - 2, fAdel + 22, 0, 1);
@@ -659,7 +659,7 @@ const Remate: React.FC<PropsEscena> = () => {
 const Cierre: React.FC<PropsEscena> = ({ escena }) => {
   const f = useCurrentFrame();
   const fFin = useFinDePalabra("comentarios", 0.55);
-  const fComent = useMomento("comentarios", 0.5);
+  const fComent = useMomento("leo", 0.45);
   const entra = lerp(f, 0, 14, 0, 1, SALE);
   const pregunta = lerp(f, 4, 18, 0, 1, SALE);
   const iconos = lerp(f, 10, 26, 0, 1, SALE);

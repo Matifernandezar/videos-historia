@@ -5,7 +5,7 @@ import React from "react";
 import { AbsoluteFill, Easing, useCurrentFrame } from "remotion";
 import canal from "../../../config/canal.json";
 import { FUENTE_SERIFA, FUENTE_TEXTO, FUENTE_TITULO } from "../../marca/fuentes";
-import { lerp, LibroAntiguo, Renglones, TapaLibro, Textura } from "../jesus-12-30/escenarios";
+import { lerp, LibroAntiguo, Renglones, Textura } from "../jesus-12-30/escenarios";
 import { azar, Polvo } from "../ambiente";
 import { Sfx } from "../comun";
 
@@ -256,16 +256,25 @@ export const Placa: React.FC<{ x: number; y: number; w: number; h: number; rot?:
 // ---------- cierre de marca del canal: hilo dorado + libro + nombre y lema ----------
 // `desde` = frame local en que empieza. Dura ~4–6 s. Cubre toda la pantalla.
 const HILO: [number, number][] = curvaSuave([
-  [-60, 1420],
-  [170, 1330],
-  [380, 1210],
-  [540, 1085],
-  [430, 1000],
-  [250, 955],
-  [430, 935],
-  [680, 935],
-  [900, 935],
+  [-60, 1600],
+  [110, 1530],
+  [185, 1390],
+  [192, 1190],
+  [215, 1020],
+  [300, 952],
+  [480, 938],
+  [820, 938],
 ]);
+
+// Tapa del libro del canal: marco dorado y un hilo que atraviesa un círculo (sin símbolos religiosos).
+export const TapaHistoria: React.FC<{ w?: number; h?: number }> = ({ w = 400, h = 540 }) => (
+  <svg width={w} height={h + 16}>
+    <rect x={30} y={38} width={w - 70} height={h - 60} rx={10} fill="none" stroke={HIST.dorado} strokeWidth={6} opacity={0.85} />
+    <rect x={50} y={58} width={w - 110} height={h - 100} rx={8} fill="none" stroke={HIST.dorado} strokeWidth={2} opacity={0.6} />
+    <circle cx={w / 2 - 5} cy={h / 2 + 8} r={50} fill="none" stroke={HIST.dorado} strokeWidth={5} />
+    <path d={`M ${w / 2 - 75} ${h / 2 + 30} C ${w / 2 - 40} ${h / 2 - 40}, ${w / 2 + 20} ${h / 2 + 60}, ${w / 2 + 65} ${h / 2 - 14}`} fill="none" stroke={HIST.doradoClaro} strokeWidth={5} strokeLinecap="round" />
+  </svg>
+);
 
 export const CierreCanal: React.FC<{ desde: number; lema?: string }> = ({ desde, lema }) => {
   const f0 = useCurrentFrame();
@@ -301,7 +310,7 @@ export const CierreCanal: React.FC<{ desde: number; lema?: string }> = ({ desde,
         })}
       </svg>
       <div style={{ position: "absolute", left: 540, top: 1210 + Math.sin(f / 40) * 4, opacity: apertura > 0 ? 1 : 0 }}>
-        <LibroAntiguo apertura={apertura} w={300} h={380} color="#3A2A1C" tapa={<TapaLibro w={300} h={380} />} izquierda={<Renglones x={36} y={46} ancho={228} n={9} paso={32} />} derecha={<Renglones x={36} y={46} ancho={228} n={9} paso={32} />} />
+        <LibroAntiguo apertura={apertura} w={300} h={380} color="#3A2A1C" tapa={<TapaHistoria w={300} h={380} />} izquierda={<Renglones x={36} y={46} ancho={228} n={9} paso={32} />} derecha={<Renglones x={36} y={46} ancho={228} n={9} paso={32} />} />
       </div>
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
         <polyline points={pts.map((p) => p.join(",")).join(" ")} fill="none" stroke={HIST.doradoOsc} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" opacity={0.5} />
