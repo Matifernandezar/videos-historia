@@ -145,7 +145,7 @@ const Fichas: React.FC<{ y: number; aparece: number[]; hecho?: number; activa?: 
               border: i === activa ? "6px solid #fff" : "none",
             }}
           >
-            <div style={{ fontFamily: FUENTE_TITULO, fontWeight: 900, fontSize: 200, lineHeight: 0.9, color: C.oscuro }}>{listo ? <Tilde tam={190} color={C.oscuro} /> : fi.n}</div>
+            <div style={{ fontFamily: FUENTE_TITULO, fontWeight: 900, fontSize: 200, lineHeight: 0.9, color: C.oscuro }}>{listo ? <Tilde tam={190} color="#fff" /> : fi.n}</div>
             <div style={{ fontFamily: FUENTE_TITULO, fontWeight: 900, fontSize: 42, color: C.oscuro, letterSpacing: 2 }}>{fi.txt}</div>
           </div>
         );
@@ -172,7 +172,7 @@ const Gancho: Esc = () => {
   // fase A: el corazón "se apaga" (titila) y el sello MITO lo vuelve a encender
   const apagado = f < fApaga ? 0 : f < fPero ? (f < fApaga + 14 ? (Math.floor((f - fApaga) / 3) % 2 === 0 ? 0.85 : 0.15) : 0.85) : 1 - lin(f, fPero + 2, fPero + 10);
   const v = cl(latido(frac(t)));
-  const bar = usoBarrido(f, fReal);
+  const bar = usoBarrido(f, fReal + 6);
   // fase B: pantalla dividida
   const a = seg(fMin);
   const b = seg(fDej + 14);
@@ -227,7 +227,7 @@ const Gancho: Esc = () => {
             <Ondas x={540} y={1060} r0={190} color={C.coral} fasePulso={t} alcance={220} vivo={0.6 + 0.4 * realceCor} />
             <CorazonGrande x={540} y={1065} tam={400 + 60 * realceCor} v={v} />
             <div style={{ position: "absolute", left: 50, top: 790, fontFamily: FUENTE_TITULO, fontWeight: 900, fontSize: 54, color: C.coral, letterSpacing: 4 }}>CORAZÓN</div>
-            <TextoGolpe y={690} aparece={fReal + 2} hasta={fTuCor - 4} tam={110} color={C.amarillo}>
+            <TextoGolpe y={690} aparece={fReal + 8} hasta={fTuCor - 4} tam={110} color={C.amarillo}>
               LA REALIDAD:
             </TextoGolpe>
             <TextoGolpe y={1215} aparece={fLat - 2} tam={104} color={C.coral}>
@@ -237,7 +237,7 @@ const Gancho: Esc = () => {
               5–20 MIN
             </Pegatina>
             <Pegatina x={540} y={470} aparece={fDej + 2} color={C.celeste} tam={92} rot={-5}>
-              PAUSA <Tilde tam={80} color={C.oscuro} />
+              PAUSA <Tilde tam={80} color="#fff" />
             </Pegatina>
           </AbsoluteFill>
         ) : null}
@@ -313,7 +313,7 @@ const Pregunta: Esc = () => {
         ) : null}
         {bar.mostrarDespues ? (
           <AbsoluteFill style={bar.despues}>
-            <Rayos x={540} y={440} r={560} color={C.amarillo} aparece={fRegla} opacidad={0.7} />
+            <Rayos x={540} y={440} r={560} color={C.amarillo} aparece={fDep + 6} opacidad={0.7} />
             <div
               style={{
                 position: "absolute",
@@ -330,8 +330,8 @@ const Pregunta: Esc = () => {
                 backgroundClip: "text",
                 color: "transparent",
                 filter: "drop-shadow(0 8px 0 rgba(0,0,0,0.4)) drop-shadow(0 0 30px rgba(255,211,77,0.6))",
-                opacity: lin(f, fRegla - 2, fRegla + 6),
-                transform: `scale(${0.6 + 0.4 * lin(f, fRegla - 2, fRegla + 8, 0, 1, Easing.out(Easing.back(2)))})`,
+                opacity: lin(f, fDep + 4, fDep + 12),
+                transform: `scale(${0.6 + 0.4 * lin(f, fDep + 4, fDep + 14, 0, 1, Easing.out(Easing.back(2)))})`,
               }}
             >
               REGLA DE ORO
@@ -438,6 +438,7 @@ const Paso1: Esc = () => {
   const ardor = lin(f, fArd - 2, fArd + 6);
   const hielo = lin(f, fVena, fVena + 22, 0, 1, Easing.inOut(Easing.cubic));
   const fM = Math.max(26, fSed - 6);
+  const fG = 22;
   return (
     <Lienzo tinte={C.celeste}>
       <Camara marcas={[fSed, fAns + 6, fAne, fArd, fVena + 10, fCada, fDiez]} zoom={[1, 1.04]}>
@@ -450,8 +451,8 @@ const Paso1: Esc = () => {
             <TextoGolpe y={480} aparece={fM + 4} tam={56} modo="sube">
               midazolam
             </TextoGolpe>
-            {f >= fM ? (
-              <div style={{ position: "absolute", inset: 0, opacity: lin(f, fM, fM + 8), transform: `scale(${0.8 + 0.2 * lin(f, fM, fM + 10)})`, transformOrigin: "540px 900px" }}>
+            {f >= fG ? (
+              <div style={{ position: "absolute", inset: 0, opacity: lin(f, fG, fG + 8), transform: `scale(${0.8 + 0.2 * lin(f, fG, fG + 10)})`, transformOrigin: "540px 900px" }}>
                 <Medidor x={540} y={980} r={400} valor={cl(valor)} etiqueta={calma > 0.5 ? "CALMA" : "ANSIEDAD"} />
               </div>
             ) : null}
@@ -460,10 +461,10 @@ const Paso1: Esc = () => {
         {b1.mostrarDespues && b2.mostrarAntes ? (
           <AbsoluteFill style={f >= fCada - 12 ? b2.antes : b1.despues}>
             <Vena t={t} f={f} ardor={ardor} hielo={hielo} />
-            <TextoGolpe y={300} aparece={fAne} tam={104} color={C.lima}>
+            <TextoGolpe y={300} aparece={fAne} tam={84} color={C.lima}>
               ANESTÉSICO LOCAL
             </TextoGolpe>
-            <TextoGolpe y={420} aparece={fAne + 4} tam={56} modo="sube">
+            <TextoGolpe y={405} aparece={fAne + 4} tam={56} modo="sube">
               lidocaína
             </TextoGolpe>
             <TextoGolpe y={1060} aparece={fArd} hasta={fVena + 10} tam={170} color={C.naranja} rot={-4}>
@@ -718,18 +719,18 @@ const Test: Esc = () => {
         <TextoGolpe y={300} aparece={fAt} hasta={fNad - 2} tam={150} color={C.amarillo}>
           ¡ATENCIÓN!
         </TextoGolpe>
-        <TextoGolpe y={300} aparece={fNad} tam={110} color={C.coral}>
+        <TextoGolpe y={300} aparece={fNad} tam={88} color={C.coral}>
           <EnLinea>
-            <Candado tam={100} color={C.coral} />
+            <Candado tam={82} color={C.coral} />
           </EnLinea>
           NADIE AVANZA
         </TextoGolpe>
         <Pegatina x={300} y={530} aparece={fVerb - 10} hasta={fRefl - 6} color="#fff" tam={50} rot={-6}>
           <IconoHabla tam={50} color={C.oscuro} /> ¿Me escucha?
         </Pegatina>
-        <FilaCheck y={1010} aparece={fVerb} texto="RESPUESTA VERBAL" />
-        <FilaCheck y={1146} aparece={fPest - 2} texto="REFLEJO PESTAÑAS" />
       </Camara>
+      <FilaCheck y={1010} aparece={fVerb} texto="RESPUESTA VERBAL" />
+      <FilaCheck y={1146} aparece={fPest - 2} texto="REFLEJO PESTAÑAS" />
       <Franjas y={1290} aparece={fAt - 2} dir={-1} />
       <Destello marcas={[fAt]} color={C.amarillo} fuerza={0.6} />
       <Sfx archivo="tension" en={0} volumen={0.15} />
@@ -830,7 +831,7 @@ const Paso3: Esc = () => {
             <TextoGolpe y={290} aparece={fCer} hasta={fResp - 4} tam={104} color={C.violeta}>
               CEREBRO EN COMA
             </TextoGolpe>
-            <TextoGolpe y={960} aparece={fPerc} hasta={fResp - 4} tam={230} color={C.lima}>
+            <TextoGolpe y={980} aparece={fPerc} hasta={fResp - 4} tam={168} color={C.lima}>
               0% AHOGO
             </TextoGolpe>
             <Pastilla x={540} y={1250} aparece={fPerc + 4} color={C.lima} tam={34} hasta={fResp - 4}>
@@ -840,7 +841,7 @@ const Paso3: Esc = () => {
               RESPIRACIÓN: PAUSA
             </TextoGolpe>
             <Pegatina x={540} y={960} aparece={fAh} color={C.lima} tam={84} rot={-5}>
-              <Tilde tam={74} color={C.oscuro} /> SIN AHOGO
+              <Tilde tam={74} color="#fff" /> SIN AHOGO
             </Pegatina>
           </AbsoluteFill>
         ) : null}
@@ -915,10 +916,10 @@ const Corazon: Esc = () => {
         <TextoGolpe y={334} aparece={-4} hasta={fAct - 2} tam={110} color={C.coral} modo="sube">
           LATIENDO?
         </TextoGolpe>
-        <TextoGolpe y={236} aparece={fAct} hasta={fFal - 2} tam={70} color={AZUL_ROC}>
+        <TextoGolpe y={236} aparece={fAct} hasta={fFal - 2} tam={64} color={AZUL_ROC}>
           EL ROCURONIO
         </TextoGolpe>
-        <TextoGolpe y={312} aparece={fAct + 4} hasta={fFal - 2} tam={92} color={C.lima}>
+        <TextoGolpe y={310} aparece={fAct + 4} hasta={fFal - 2} tam={72} color={C.lima}>
           NO FRENA EL MIOCARDIO
         </TextoGolpe>
         <Pegatina x={300} y={470} aparece={fMin} hasta={fFal - 2} color={C.amarillo} tam={56} rot={-8}>
@@ -973,11 +974,10 @@ const COMPLICADOS = (() => {
 const Dato: Esc = () => {
   const f = useCurrentFrame();
   const fEst = useMomento("estudio", 0.08);
-  const fTres = useMomento("tres", 0.28);
   const fCasos = useMomento("casos", 0.4);
   const fMed = useMomento("mediana", 0.68);
   const fNue = useMomento("nueve", 0.83);
-  const n = lin(f, fTres - 6, fCasos + 6, 0, TOTAL, Easing.out(Easing.cubic));
+  const n = lin(f, fEst, fCasos + 6, 0, TOTAL, Easing.out(Easing.cubic));
   const rojos = f >= fCasos + 8;
   const atenua = lin(f, fMed - 4, fMed + 8);
   const eR = useResorte(fMed - 2, { damping: 13 });
@@ -990,10 +990,10 @@ const Dato: Esc = () => {
         <Pastilla x={540} y={236} aparece={fEst} color={C.suave} tam={32}>
           ESTUDIO CLÍNICO · CMAJ Open · 2022 · Canadá
         </Pastilla>
-        <TextoGolpe y={290} aparece={Math.max(0, fTres - 8)} tam={196} modo="zoom">
+        <TextoGolpe y={290} aparece={Math.max(0, fEst - 2)} tam={196} modo="zoom">
           {miles(n)}
         </TextoGolpe>
-        <TextoGolpe y={490} aparece={Math.max(0, fTres - 4)} tam={58} color={C.lima} modo="sube">
+        <TextoGolpe y={490} aparece={Math.max(0, fEst + 4)} tam={58} color={C.lima} modo="sube">
           CASOS ANALIZADOS
         </TextoGolpe>
         <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, opacity: 1 - 0.8 * atenua }}>
@@ -1013,7 +1013,7 @@ const Dato: Esc = () => {
       </Camara>
       <Destello marcas={[fNue + 6]} color={C.amarillo} fuerza={0.5} />
       {Array.from({ length: 8 }, (_, k) => (
-        <Sfx key={k} archivo="cuenta" en={fTres - 6 + k * 3} volumen={0.14} />
+        <Sfx key={k} archivo="cuenta" en={fEst + k * 8} volumen={0.14} />
       ))}
       <Sfx archivo="brillo" en={fCasos + 8} volumen={0.12} />
       <Sfx archivo="whoosh" en={fMed - 4} volumen={0.3} />

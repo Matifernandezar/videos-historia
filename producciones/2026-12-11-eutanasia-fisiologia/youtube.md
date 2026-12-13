@@ -1,10 +1,9 @@
 # YouTube / Reels / TikTok — Plato Lógico
 
 ## Título
-(Elegido: opción 1 del prompt.)
 Por qué el CORAZÓN sigue latiendo después de frenar la respiración en la eutanasia médica 🫀🔬
 
-Alternativas:
+Alternativas (el elegido es la opción 1 del prompt):
 - ¿Se siente ASFIXIA en la eutanasia? El test de las pestañas y la regla de 3 pasos 🧠🩺
 - Casi nadie sabe esto de la eutanasia médica: por qué el corazón es lo último en frenar 🫀⚠️ (Reels / TikTok)
 - Texto de portada: «EL CORAZÓN SIGUE LATIENDO»
